@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Calavera Deck">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="18%" r="90%">
+      <stop offset="0" stop-color="#1b1030"/>
+      <stop offset="0.55" stop-color="#0d0716"/>
+      <stop offset="1" stop-color="#07040b"/>
+    </radialGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19e3d1"/>
+      <stop offset="0.55" stop-color="#f5b642"/>
+      <stop offset="1" stop-color="#ff2e88"/>
+    </linearGradient>
+    <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8ec"/>
+      <stop offset="1" stop-color="#d8c9ad"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="244" r="188" fill="none" stroke="url(#neon)" stroke-width="5" opacity="0.55" filter="url(#glow)"/>
+  <circle cx="256" cy="244" r="164" fill="none" stroke="#3a2452" stroke-width="2" opacity="0.8"/>
+
+  <!-- raios astecas -->
+  <g stroke="url(#neon)" stroke-width="6" stroke-linecap="round" opacity="0.65">
+    <path d="M256 34v26M256 430v26M56 244h24M432 244h24"/>
+    <path d="M118 106l17 17M377 365l17 17M394 106l-17 17M135 365l-17 17"/>
+  </g>
+
+  <!-- caveira -->
+  <g>
+    <path fill="url(#bone)" d="M256 104c-70 0-118 47-118 115 0 41 18 72 48 92v36c0 13 10 23 23 23h18v-32h17v32h24v-32h17v32h24v-32h17v32h18c13 0 23-10 23-23v-36c30-20 48-51 48-92 0-68-48-115-118-115Z"/>
+    <!-- olhos -->
+    <path fill="#0b0712" d="M199 218c0-26 16-44 39-44s39 18 39 44-16 41-39 41-39-15-39-41Z"/>
+    <path fill="#0b0712" d="M235 218c0-26 16-44 39-44s39 18 39 44-16 41-39 41-39-15-39-41Z" opacity="0"/>
+    <circle cx="238" cy="214" r="13" fill="#ff2e88" filter="url(#glow)"/>
+    <circle cx="274" cy="214" r="13" fill="#19e3d1" filter="url(#glow)"/>
+    <!-- nariz -->
+    <path fill="#0b0712" d="M256 240l-17 33h34Z"/>
+    <!-- dentes -->
+    <g fill="#0b0712">
+      <rect x="225" y="300" width="13" height="30" rx="4"/>
+      <rect x="243" y="300" width="13" height="30" rx="4"/>
+      <rect x="261" y="300" width="13" height="30" rx="4"/>
+      <rect x="279" y="300" width="13" height="30" rx="4"/>
+    </g>
+    <!-- decoração floral na testa -->
+    <g fill="none" stroke="#f5b642" stroke-width="4" opacity="0.9">
+      <circle cx="256" cy="152" r="10"/>
+      <path d="M256 132v-14M256 172v14M236 152h-14M276 152h14"/>
+      <path d="M242 138l-9-9M270 166l9 9M270 138l9-9M242 166l-9 9"/>
+    </g>
+  </g>
+
+  <!-- base -->
+  <g opacity="0.9">
+    <rect x="128" y="452" width="256" height="5" rx="2.5" fill="url(#neon)"/>
+    <circle cx="176" cy="454" r="4" fill="#19e3d1"/>
+    <circle cx="216" cy="454" r="4" fill="#f5b642"/>
+    <circle cx="256" cy="454" r="4" fill="#ff2e88"/>
+    <circle cx="296" cy="454" r="4" fill="#f5b642"/>
+    <circle cx="336" cy="454" r="4" fill="#19e3d1"/>
+  </g>
+</svg>

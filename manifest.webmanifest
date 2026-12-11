@@ -1,0 +1,28 @@
+{
+  "name": "Calavera Deck — Shadowrun 6",
+  "short_name": "Calavera",
+  "description": "Cyberdeck de mesa para Shadowrun 6º Mundo: ações de Matrix, Overwatch Score, Edge, programas, ficha e rolagens.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07040b",
+  "theme_color": "#07040b",
+  "categories": ["games", "utilities", "entertainment"],
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

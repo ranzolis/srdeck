@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07040b">
+  <meta name="description" content="Calavera Deck — cyberdeck de mesa para Shadowrun 6º Mundo. Ações de Matrix, Overwatch Score, programas, ficha e dados.">
+  <title>Calavera Deck // Shadowrun 6</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-skull" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M32 4c-14.4 0-24 9.8-24 24 0 8.7 3.9 15.2 10.2 19.3v7.2c0 2.6 2.1 4.7 4.7 4.7h3.2v-6.6h3.4v6.6h5v-6.6h3.4v6.6h3.2c2.6 0 4.7-2.1 4.7-4.7v-7.2C52.1 43.2 56 36.7 56 28 56 13.8 46.4 4 32 4Zm-10.3 30.2c-3.4 0-6.1-2.7-6.1-6.1s2.7-6.1 6.1-6.1 6.1 2.7 6.1 6.1-2.7 6.1-6.1 6.1Zm20.6 0c-3.4 0-6.1-2.7-6.1-6.1s2.7-6.1 6.1-6.1 6.1 2.7 6.1 6.1-2.7 6.1-6.1 6.1ZM32 29.5c1.4 0 2.5 1.1 2.5 2.5v5.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V32c0-1.4 1.1-2.5 2.5-2.5Zm-7.6 17.1 4.3-3.1 3.3 2.1 3.3-2.1 4.3 3.1-3.1 3.9-4.5-1.1-4.5 1.1-3.1-3.9Z"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="i-deck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 7h16v10H4zM7 10h4M7 13h7M17 10h1M17 13h1M8 17v3M16 17v3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="m9 7-5 5 5 5M15 7l5 5-5 5M13 5l-2 14"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 4h7v16H4zM13 4h7v16h-7zM11 4v16"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.6h5l.3-2.6a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5c.1-.3.1-.6.1-1Z"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 4h16v16H4z"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="16" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21V9m0 0 4 4m-4-4-4 4M4 3h16"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 12h14"/></symbol>
+  </defs>
+</svg>
+
+<div class="papel"></div>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <div class="brand-mark"><svg><use href="#i-skull"></use></svg></div>
+      <div class="brand-text">
+        <h1 class="brand-title">Calavera</h1>
+        <div class="brand-sub">Deck // Shadowrun 6º Mundo</div>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-chip" title="Edge atual / máximo">
+        <div class="stack">
+          <span class="k">Edge</span>
+          <span class="v gold" id="hdr-edge">5 / 5</span>
+        </div>
+        <div class="edge-pips" id="hdr-edge-pips"></div>
+      </div>
+      <div class="stat-chip" title="Overwatch Score">
+        <div class="stack">
+          <span class="k">OS</span>
+          <span class="v neon" id="hdr-os">0 / 40</span>
+        </div>
+      </div>
+      <div class="stat-chip" title="Modo de interface">
+        <div class="stack">
+          <span class="k">Modo</span>
+          <span class="v magenta" id="hdr-mode">HOT-SIM</span>
+        </div>
+      </div>
+      <div class="stat-chip" title="Iniciativa de Matrix">
+        <div class="stack">
+          <span class="k">Init</span>
+          <span class="v" id="hdr-init">12 + 4D6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" id="tabbar" aria-label="Navegação principal">
+  <div class="container tabbar-inner">
+    <button class="tab active" data-tab="painel"><svg class="ico"><use href="#i-grid"></use></svg>Painel</button>
+    <button class="tab" data-tab="deck"><svg class="ico"><use href="#i-deck"></use></svg>Deck</button>
+    <button class="tab" data-tab="programas"><svg class="ico"><use href="#i-code"></use></svg>Programas <span class="tab-badge hidden" id="prog-badge">0</span></button>
+    <button class="tab" data-tab="acoes"><svg class="ico"><use href="#i-bolt"></use></svg>Ações</button>
+    <button class="tab" data-tab="ficha"><svg class="ico"><use href="#i-user"></use></svg>Ficha</button>
+    <button class="tab" data-tab="referencia"><svg class="ico"><use href="#i-book"></use></svg>Referência</button>
+    <button class="tab" data-tab="config"><svg class="ico"><use href="#i-gear"></use></svg>Config</button>
+  </div>
+</nav>
+
+<main class="view" id="view">
+  <div class="container">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-kicker">Inicializando</div>
+          <h2 class="panel-title">Carregando o deck…</h2>
+        </div>
+      </div>
+      <p class="muted">Aguarde um instante. Se a tela não carregar, verifique se o JavaScript está habilitado.</p>
+    </div>
+  </div>
+</main>
+
+<div id="modalRoot"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<footer class="footer">
+  <div class="container row between wrap" style="width:100%">
+    <span>Calavera Deck — ferramenta de mesa não oficial para <strong>Shadowrun, Sixth World</strong>. Conteúdo resumido do livro básico; confira sempre as páginas indicadas.</span>
+    <span class="mono">v1.0 // <span id="save-state">local</span></span>
+  </div>
+</footer>
+
+<noscript>
+  <div style="padding:20px;text-align:center">Este app precisa de JavaScript ativado para funcionar.</div>
+</noscript>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/state.js"></script>
+<script src="assets/js/roll.js"></script>
+<script src="assets/js/ficha.js"></script>
+<script src="assets/js/deck.js"></script>
+<script src="assets/js/acoes.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
