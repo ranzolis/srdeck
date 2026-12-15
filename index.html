@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07040b">
-  <meta name="description" content="Calavera Deck — cyberdeck de mesa para Shadowrun 6º Mundo. Ações de Matrix, Overwatch Score, programas, ficha e dados.">
+  <meta name="description" content="Calavera Deck — ficha de jogo de Calavera para Shadowrun 6º Mundo: Painel, Ficha, Matrix, Equipamento e Regras.">
   <title>Calavera Deck // Shadowrun 6</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
@@ -31,7 +31,6 @@
     <symbol id="i-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></symbol>
     <symbol id="i-upload" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21V9m0 0 4 4m-4-4-4 4M4 3h16"/></symbol>
-    <symbol id="i-print" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 12h14"/></symbol>
@@ -46,7 +45,7 @@
       <div class="brand-mark"><svg><use href="#i-skull"></use></svg></div>
       <div class="brand-text">
         <h1 class="brand-title">Calavera</h1>
-        <div class="brand-sub">Deck // Shadowrun 6º Mundo</div>
+        <div class="brand-sub">Ficha de jogo // Shadowrun 6º Mundo</div>
       </div>
     </div>
     <div class="header-stats">
@@ -66,28 +65,29 @@
       <div class="stat-chip" title="Modo de interface">
         <div class="stack">
           <span class="k">Modo</span>
-          <span class="v magenta" id="hdr-mode">HOT-SIM</span>
+          <span class="v magenta" id="hdr-mode">VR HOT</span>
         </div>
       </div>
       <div class="stat-chip" title="Iniciativa de Matrix">
         <div class="stack">
           <span class="k">Init</span>
-          <span class="v" id="hdr-init">12 + 4D6</span>
+          <span class="v" id="hdr-init">6 + 3D6</span>
         </div>
       </div>
+      <button class="btn icon stat-chip" id="btnSettings" title="Configurações" aria-label="Configurações">
+        <svg width="18" height="18" aria-hidden="true"><use href="#i-gear"></use></svg>
+      </button>
     </div>
   </div>
 </header>
 
 <nav class="tabbar" id="tabbar" aria-label="Navegação principal">
   <div class="container tabbar-inner">
-    <button class="tab active" data-tab="painel"><svg class="ico"><use href="#i-grid"></use></svg>Painel</button>
-    <button class="tab" data-tab="deck"><svg class="ico"><use href="#i-deck"></use></svg>Deck</button>
-    <button class="tab" data-tab="programas"><svg class="ico"><use href="#i-code"></use></svg>Programas <span class="tab-badge hidden" id="prog-badge">0</span></button>
-    <button class="tab" data-tab="acoes"><svg class="ico"><use href="#i-bolt"></use></svg>Ações</button>
-    <button class="tab" data-tab="ficha"><svg class="ico"><use href="#i-user"></use></svg>Ficha</button>
-    <button class="tab" data-tab="referencia"><svg class="ico"><use href="#i-book"></use></svg>Referência</button>
-    <button class="tab" data-tab="config"><svg class="ico"><use href="#i-gear"></use></svg>Config</button>
+    <button class="tab active" data-tab="painel"><svg class="ico" aria-hidden="true"><use href="#i-grid"></use></svg><span class="tab-label">Painel</span></button>
+    <button class="tab" data-tab="ficha"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg><span class="tab-label">Ficha</span></button>
+    <button class="tab" data-tab="matrix"><svg class="ico" aria-hidden="true"><use href="#i-deck"></use></svg><span class="tab-label">Matrix</span></button>
+    <button class="tab" data-tab="equipamento" data-short="Equip." aria-label="Equipamento"><svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg><span class="tab-label">Equipamento</span></button>
+    <button class="tab" data-tab="regras"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg><span class="tab-label">Regras</span></button>
   </div>
 </nav>
 
@@ -97,7 +97,7 @@
       <div class="panel-head">
         <div>
           <div class="panel-kicker">Inicializando</div>
-          <h2 class="panel-title">Carregando o deck…</h2>
+          <h2 class="panel-title">Carregando a ficha…</h2>
         </div>
       </div>
       <p class="muted">Aguarde um instante. Se a tela não carregar, verifique se o JavaScript está habilitado.</p>
@@ -110,8 +110,8 @@
 
 <footer class="footer">
   <div class="container row between wrap" style="width:100%">
-    <span>Calavera Deck — ferramenta de mesa não oficial para <strong>Shadowrun, Sixth World</strong>. Conteúdo resumido do livro básico; confira sempre as páginas indicadas.</span>
-    <span class="mono">v1.0 // <span id="save-state">local</span></span>
+    <span>Calavera Deck — ferramenta de mesa não oficial para <strong>Shadowrun, Sixth World</strong>. Resumos próprios em pt-BR; confira as páginas indicadas no livro básico.</span>
+    <span class="mono">v2.0 // <span id="save-state">local</span></span>
   </div>
 </footer>
 
@@ -123,10 +123,11 @@
 <script src="assets/js/util.js"></script>
 <script src="assets/js/state.js"></script>
 <script src="assets/js/roll.js"></script>
+<script src="assets/js/painel.js"></script>
 <script src="assets/js/ficha.js"></script>
-<script src="assets/js/deck.js"></script>
-<script src="assets/js/acoes.js"></script>
-<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/matrix.js"></script>
+<script src="assets/js/equipamento.js"></script>
+<script src="assets/js/regras.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

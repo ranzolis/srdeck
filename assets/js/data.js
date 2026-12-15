@@ -1,483 +1,594 @@
-/* ============================================================
-   CALAVERA DECK — dados de regras do Shadowrun 6º Mundo
-   Valores conferidos no livro básico (SR6, 2019).
-   Textos são resumos próprios em pt-BR, com referência de página.
+﻿/* ============================================================
+   Calavera — dados fixos extraídos de Calavera.pdf
+   Todas as descrições são resumos próprios em pt-BR.
    ============================================================ */
 (function () {
   "use strict";
+  window.SR = window.SR || {};
 
-  const ATTRS = {
-    body: { name: "Corpo", short: "COR", group: "physical" },
-    agility: { name: "Agilidade", short: "AGI", group: "physical" },
-    reaction: { name: "Reação", short: "REA", group: "physical" },
-    strength: { name: "Força", short: "FOR", group: "physical" },
-    willpower: { name: "Vontade", short: "VON", group: "mental" },
-    logic: { name: "Lógica", short: "LOG", group: "mental" },
-    intuition: { name: "Intuição", short: "INT", group: "mental" },
-    charisma: { name: "Carisma", short: "CAR", group: "mental" },
-    edge: { name: "Edge", short: "EDG", group: "special" },
-    magic: { name: "Magia", short: "MAG", group: "special" },
-    resonance: { name: "Ressonância", short: "RES", group: "special" }
-  };
+  const DATA = {
+    identity: {
+      alias: "Calavera",
+      metatype: "Humano",
+      magic: "Mundano",
+      sex: "Masculino",
+      height: "172 cm",
+      weight: "77 kg",
+      age: "—",
+      heat: 0,
+      reputation: 0,
+      karma: 2,
+      totalKarma: 2,
+      essence: 1.8,
+      edgeMax: 5,
+      nuyen: 5460,
+      concept: "Decker de rua com cyberdeck, especializado em Cracking e Eletrônica.",
+      metatypeDesc: "Humanos não recebem qualidades raciais extras. São o padrão do mundo e transitam bem em qualquer ambiente social ou corporativo (p. 55).",
+      essenceDesc: "Essência mede a integridade do corpo e da alma. Cada implantação cibernética consome Essência; abaixo de 0 o personagem deixa de ser viável (p. 282)."
+    },
 
-  const METATYPES = {
-    Humano: {
-      maxima: { body: 6, agility: 6, reaction: 6, strength: 6, willpower: 6, logic: 6, intuition: 6, charisma: 6, edge: 7 },
-      adjustment: [],
-      qualities: "Nenhuma qualidade racial. +1 Edge inicial já incluído no máximo 7."
-    },
-    Anão: {
-      maxima: { body: 7, agility: 6, reaction: 5, strength: 8, willpower: 7, logic: 6, intuition: 6, charisma: 6, edge: 6 },
-      adjustment: ["body", "strength", "willpower"],
-      qualities: "Resistência a Toxinas, Visão Termográfica."
-    },
-    Elfo: {
-      maxima: { body: 6, agility: 7, reaction: 6, strength: 6, willpower: 6, logic: 6, intuition: 6, charisma: 8, edge: 6 },
-      adjustment: ["agility", "charisma"],
-      qualities: "Visão de Baixa Luz."
-    },
-    Ork: {
-      maxima: { body: 8, agility: 6, reaction: 6, strength: 8, willpower: 6, logic: 6, intuition: 6, charisma: 5, edge: 6 },
-      adjustment: ["body", "strength"],
-      qualities: "Visão de Baixa Luz, Built Tough 1."
-    },
-    Troll: {
-      maxima: { body: 9, agility: 5, reaction: 6, strength: 9, willpower: 6, logic: 6, intuition: 6, charisma: 5, edge: 6 },
-      adjustment: ["body", "strength"],
-      qualities: "Depósitos Dérmicos, Visão Termográfica, Built Tough 2."
-    }
-  };
-
-  const PRIORITIES = {
-    A: { meta: 13, metaOptions: ["Anão", "Ork", "Troll"], attributes: 24, skills: 32, magic: "4", resources: 450000 },
-    B: { meta: 11, metaOptions: ["Anão", "Elfo", "Ork", "Troll"], attributes: 16, skills: 24, magic: "3", resources: 275000 },
-    C: { meta: 9, metaOptions: ["Anão", "Elfo", "Humano", "Ork", "Troll"], attributes: 12, skills: 20, magic: "2", resources: 150000 },
-    D: { meta: 4, metaOptions: ["Anão", "Elfo", "Humano", "Ork", "Troll"], attributes: 8, skills: 16, magic: "1", resources: 50000 },
-    E: { meta: 1, metaOptions: ["Anão", "Elfo", "Humano", "Ork", "Troll"], attributes: 2, skills: 10, magic: "Mundano", resources: 8000 }
-  };
-
-  const DECKS = [
-    { id: "erika-mcd6", name: "Erika MCD-6", dr: 1, attack: 4, sleaze: 3, slots: 2, avail: 3, availText: "3(I)", cost: 24750, essence: 0 },
-    { id: "spinrad-falcon", name: "Spinrad Falcon", dr: 2, attack: 5, sleaze: 4, slots: 4, avail: 3, availText: "3(I)", cost: 61500, essence: 0 },
-    { id: "mct-360", name: "MCT 360", dr: 3, attack: 6, sleaze: 5, slots: 6, avail: 3, availText: "3(I)", cost: 107000, essence: 0 },
-    { id: "renraku-kitsune", name: "Renraku Kitsune", dr: 4, attack: 7, sleaze: 6, slots: 8, avail: 4, availText: "4(I)", cost: 95000, essence: 0 },
-    { id: "shiawase-cyber6", name: "Shiawase Cyber-6", dr: 5, attack: 8, sleaze: 7, slots: 10, avail: 5, availText: "5(I)", cost: 172500, essence: 0 },
-    { id: "fairlight-excalibur", name: "Fairlight Excalibur", dr: 6, attack: 9, sleaze: 8, slots: 12, avail: 6, availText: "6(I)", cost: 410600, essence: 0 }
-  ];
-
-  const JACKS = [
-    { id: "cj1", name: "Cyberjack Rating 1", rating: 1, dp: 4, firewall: 3, init: 1, avail: 3, availText: "3(L)", cost: 45000, essence: 1 },
-    { id: "cj2", name: "Cyberjack Rating 2", rating: 2, dp: 5, firewall: 4, init: 1, avail: 3, availText: "3(L)", cost: 65000, essence: 1.5 },
-    { id: "cj3", name: "Cyberjack Rating 3", rating: 3, dp: 6, firewall: 5, init: 2, avail: 3, availText: "3(L)", cost: 80000, essence: 2 },
-    { id: "cj4", name: "Cyberjack Rating 4", rating: 4, dp: 7, firewall: 6, init: 2, avail: 4, availText: "4(L)", cost: 95000, essence: 2.3 },
-    { id: "cj5", name: "Cyberjack Rating 5", rating: 5, dp: 8, firewall: 7, init: 3, avail: 5, availText: "5(L)", cost: 140000, essence: 2.6 },
-    { id: "cj6", name: "Cyberjack Rating 6", rating: 6, dp: 9, firewall: 8, init: 3, avail: 6, availText: "6(L)", cost: 210000, essence: 3 }
-  ];
-
-  const COMMLINKS = [
-    { id: "meta-link", name: "Meta Link", dr: 1, dp: 1, firewall: 0, slots: 0, avail: 2, availText: "2", cost: 100 },
-    { id: "sony-emperor", name: "Sony Emperor", dr: 2, dp: 1, firewall: 1, slots: 1, avail: 2, availText: "2", cost: 700 },
-    { id: "renraku-sensei", name: "Renraku Sensei", dr: 3, dp: 2, firewall: 0, slots: 1, avail: 2, availText: "2", cost: 1000 },
-    { id: "erika-elite", name: "Erika Elite", dr: 4, dp: 2, firewall: 1, slots: 2, avail: 2, availText: "2", cost: 2500 },
-    { id: "hermes-ikon", name: "Hermes Ikon", dr: 5, dp: 3, firewall: 0, slots: 2, avail: 3, availText: "3", cost: 5000 },
-    { id: "transys-avalon", name: "Transys Avalon", dr: 6, dp: 3, firewall: 1, slots: 3, avail: 3, availText: "3", cost: 8000 }
-  ];
-
-  const PROGRAMS = [
-    { id: "baby-monitor", name: "Baby Monitor", type: "basic", desc: "Mostra seu Overwatch Score atual sem gastar ação.", effect: "osAlways", page: 184 },
-    { id: "browse", name: "Browse", type: "basic", desc: "+1 Edge em Matrix Search, gasto imediatamente.", effect: "edgeSearch", page: 184 },
-    { id: "configurator", name: "Configurator", type: "basic", desc: "Guarda uma configuração alternativa de ASDF para trocar sem gastar ação.", effect: "config", page: 184 },
-    { id: "edit", name: "Edit", type: "basic", desc: "+1 Edge em Edit File, gasto imediatamente.", effect: "edgeEdit", page: 184 },
-    { id: "encryption", name: "Encryption", type: "basic", desc: "+2 dados em Encrypt File.", effect: "encrypt", page: 184 },
-    { id: "signal-scrubber", name: "Signal Scrubber", type: "basic", desc: "Reduz o ruído efetivo em 2.", effect: "noise", page: 184 },
-    { id: "toolbox", name: "Toolbox", type: "basic", desc: "+1 em Data Processing.", effect: "dp", page: 184 },
-    { id: "armor", name: "Armor", type: "hacking", desc: "+2 no Defense Rating da sua persona.", effect: "armor", page: 184 },
-    { id: "biofeedback", name: "Biofeedback", type: "hacking", desc: "Ataques de Matrix causam Stun (cold-sim) ou Físico (hot-sim). Ligado a Attack.", effect: "biofeedback", page: 184 },
-    { id: "biofeedback-filter", name: "Biofeedback Filter", type: "hacking", desc: "Permite rolar Device Rating ou Body para absorver dano de Matrix.", effect: "filter", page: 184 },
-    { id: "blackout", name: "Blackout", type: "hacking", desc: "Como Biofeedback, mas só causa Stun. Ligado a Attack.", effect: "blackout", page: 185 },
-    { id: "decryption", name: "Decryption", type: "hacking", desc: "+2 dados em Crack File.", effect: "decrypt", page: 185 },
-    { id: "defuse", name: "Defuse", type: "hacking", desc: "Permite rolar Device Rating ou Body contra dano de Data Bomb.", effect: "defuse", page: 185 },
-    { id: "exploit", name: "Exploit", type: "hacking", desc: "Reduz o Defense Rating do alvo de hack em 2.", effect: "exploit", page: 185 },
-    { id: "fork", name: "Fork", type: "hacking", desc: "Atinge dois alvos com uma ação de Matrix sem dividir o pool.", effect: "fork", page: 185 },
-    { id: "lockdown", name: "Lockdown", type: "hacking", desc: "Causa link-lock quando você causa dano de Matrix.", effect: "lockdown", page: 185 },
-    { id: "overclock", name: "Overclock", type: "hacking", desc: "Adiciona 2 dados a uma ação de Matrix (uso único).", effect: "overclock", page: 185 },
-    { id: "stealth", name: "Stealth", type: "hacking", desc: "+1 Edge em Hide, gasto na ação.", effect: "edgeHide", page: 185 },
-    { id: "trace", name: "Trace", type: "hacking", desc: "+1 Edge em Trace Icon, gasto na ação.", effect: "edgeTrace", page: 185 }
-  ];
-
-  const SKILLS = [
-    { id: "astral", name: "Astral", attr: "intuition", cat: "Magia" },
-    { id: "athletics", name: "Athletics", attr: "agility", cat: "Física" },
-    { id: "biotech", name: "Biotech", attr: "logic", cat: "Técnica" },
-    { id: "close-combat", name: "Close Combat", attr: "agility", cat: "Combate" },
-    { id: "con", name: "Con", attr: "charisma", cat: "Social" },
-    { id: "conjuring", name: "Conjuring", attr: "magic", cat: "Magia" },
-    { id: "cracking", name: "Cracking", attr: "logic", cat: "Matrix" },
-    { id: "electronics", name: "Electronics", attr: "logic", cat: "Matrix" },
-    { id: "enchanting", name: "Enchanting", attr: "magic", cat: "Magia" },
-    { id: "engineering", name: "Engineering", attr: "logic", cat: "Técnica" },
-    { id: "exotic-weapons", name: "Exotic Weapons", attr: "agility", cat: "Combate" },
-    { id: "firearms", name: "Firearms", attr: "agility", cat: "Combate" },
-    { id: "influence", name: "Influence", attr: "charisma", cat: "Social" },
-    { id: "outdoors", name: "Outdoors", attr: "intuition", cat: "Física" },
-    { id: "perception", name: "Perception", attr: "intuition", cat: "Física" },
-    { id: "piloting", name: "Piloting", attr: "reaction", cat: "Veículos" },
-    { id: "sorcery", name: "Sorcery", attr: "magic", cat: "Magia" },
-    { id: "stealth", name: "Stealth", attr: "agility", cat: "Física" },
-    { id: "tasking", name: "Tasking", attr: "resonance", cat: "Matrix" }
-  ];
-
-  const ACTIONS = [
-    {
-      id: "backdoor-entry", name: "Backdoor Entry", legal: false, access: "Outsider", type: "Major",
-      skill: "cracking", attr: "logic", linked: "Sleaze", page: 180,
-      test: "Cracking + Lógica vs. Vontade + Firewall",
-      desc: "Usa um backdoor criado com Probe para entrar com acesso Admin sem contar como acesso Admin ilegal. Net hits do Probe viram bônus.",
-      osHits: true
-    },
-    {
-      id: "brute-force", name: "Brute Force", legal: false, access: "Outsider/User/Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: "Attack", page: 180,
-      test: "Cracking + Lógica vs. Vontade + Firewall",
-      desc: "Arromba o alvo à força para ganhar acesso. Rápido, mas sempre alerta o dispositivo. Admin sem User: Firewall +2 e +4 Defense Rating ao alvo.",
-      osHits: true
-    },
-    {
-      id: "change-icon", name: "Change Icon", legal: true, access: "User/Admin", type: "Minor",
-      skill: null, attr: null, linked: null, page: 180,
-      test: "Sem teste",
-      desc: "Troca o ícone de um alvo (ou o seu) por outro que você tenha. Pode enganar quem não inspecionar."
-    },
-    {
-      id: "check-os", name: "Check Overwatch Score", legal: false, access: "Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: null, page: 180,
-      test: "Cracking + Lógica (4)",
-      desc: "Descobre seu Overwatch Score atual. O programa Baby Monitor faz isso de graça.",
-      threshold: 4
-    },
-    {
-      id: "control-device", name: "Control Device", legal: false, access: "User/Admin", type: "Major",
-      skill: "electronics", attr: "logic", linked: null, page: 180,
-      test: "Eletrônica + Lógica vs. Vontade + Firewall",
-      desc: "Assume controle remoto estendido de um dispositivo. Em VR, atributos físicos do dispositivo usam equivalentes mentais.",
-      osHits: true
-    },
-    {
-      id: "crack-file", name: "Crack File", legal: false, access: "User/Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: null, page: 180,
-      test: "Cracking + Lógica vs. Rating de Criptografia × 2",
-      desc: "Remove a proteção de um arquivo, tornando-o legível.",
-      osHits: true
-    },
-    {
-      id: "crash-program", name: "Crash Program", legal: false, access: "Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: null, page: 182,
-      test: "Cracking + Lógica vs. Data Processing + Device Rating",
-      desc: "Trava um programa em execução no alvo. Ele só volta após reboot do dispositivo.",
-      osHits: true
-    },
-    {
-      id: "data-spike", name: "Data Spike", legal: false, access: "Outsider/User/Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: "Attack", page: 182,
-      test: "Cracking + Lógica vs. Data Processing + Firewall",
-      desc: "Ataque de cybercombate. Dano = metade do Attack Rating (arredondada para cima) + net hits. Com Biofeedback ativo, pode virar dano biofeedback.",
-      osHits: true, damage: "data-spike"
-    },
-    {
-      id: "disarm-data-bomb", name: "Disarm Data Bomb", legal: true, access: "User/Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: null, page: 182,
-      test: "Cracking + Lógica vs. Rating da Bomba × 2",
-      desc: "Remove uma Data Bomb detectada. Se falhar, a bomba dispara."
-    },
-    {
-      id: "edit-file", name: "Edit File", legal: true, access: "User/Admin", type: "Major",
-      skill: "electronics", attr: "logic", linked: null, page: 182,
-      test: "Eletrônica + Lógica vs. Intuição + Firewall ou Firewall + Sleaze",
-      desc: "Cria, altera, copia, apaga ou protege um arquivo. Cada ação altera um detalhe."
-    },
-    {
-      id: "encrypt-file", name: "Encrypt File", legal: true, access: "User/Admin", type: "Major",
-      skill: "electronics", attr: "logic", linked: null, page: 182,
-      test: "Eletrônica + Lógica",
-      desc: "Os hits definem o Rating de Criptografia para futuros Crack File."
-    },
-    {
-      id: "enter-exit-host", name: "Enter/Exit Host", legal: true, access: "Variável", type: "Minor",
-      skill: null, attr: null, linked: null, page: 182,
-      test: "Sem teste",
-      desc: "Entra ou sai de um host. Sair não exige acesso."
-    },
-    {
-      id: "erase-signature", name: "Erase Matrix Signature", legal: false, access: "User/Admin", type: "Major",
-      skill: "electronics", attr: "logic", linked: null, page: 182,
-      test: "Eletrônica + Lógica vs. Vontade + Firewall ou Firewall × 2",
-      desc: "Apaga uma assinatura de Ressonância. Só quem tem Ressonância pode usar — indisponível para deckers comuns.",
-      osHits: true, deckerUnavailable: true
-    },
-    {
-      id: "format-device", name: "Format Device", legal: true, access: "Admin", type: "Major",
-      skill: "electronics", attr: "logic", linked: null, page: 182,
-      test: "Eletrônica + Lógica vs. Vontade + Firewall ou Firewall × 2",
-      desc: "Reescreve o boot do dispositivo. Ele desliga permanentemente no próximo reboot."
-    },
-    {
-      id: "full-matrix-defense", name: "Full Matrix Defense", legal: true, access: "Outsider/User/Admin", type: "Major",
-      skill: null, attr: null, linked: null, page: 182,
-      test: "Sem teste",
-      desc: "Você não ataca, mas adiciona Firewall à próxima defesa contra dano de Matrix."
-    },
-    {
-      id: "hash-check", name: "Hash Check", legal: false, access: "—", type: "Major",
-      skill: "electronics", attr: "logic", linked: null, page: 182,
-      test: "Eletrônica + Lógica",
-      desc: "Busca um arquivo criptografado por hash. Threshold 1 com hash do Johnson, 4 sem."
-    },
-    {
-      id: "hide", name: "Hide", legal: false, access: "Outsider/User/Admin", type: "Major",
-      skill: "cracking", attr: "intuition", linked: null, page: 182,
-      test: "Cracking + Intuição vs. Intuição + Data Processing ou Data Processing + Sleaze",
-      desc: "Faz o alvo perder você. Ele precisa de novo Matrix Perception para encontrá-lo.",
-      osHits: true
-    },
-    {
-      id: "jack-out", name: "Jack Out", legal: true, access: "Outsider/User/Admin", type: "Major",
-      skill: "electronics", attr: "willpower", linked: null, page: 182,
-      test: "Eletrônica + Vontade vs. Carisma + Data Processing ou Attack + Data Processing",
-      desc: "Sai da Matrix e reinicia o dispositivo. Em VR, sofre dumpshock. O teste só existe se você estiver link-locked."
-    },
-    {
-      id: "jam-signals", name: "Jam Signals", legal: false, access: "Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: null, page: 182,
-      test: "Cracking + Lógica",
-      desc: "Transforma seu dispositivo em jammer local. Hits viram ruído para todos em 100 m."
-    },
-    {
-      id: "jump-rigged", name: "Jump into Rigged Device", legal: true, access: "User/Admin", type: "Major",
-      skill: "electronics", attr: "logic", linked: null, page: 182,
-      test: "Eletrônica + Lógica vs. Vontade + Firewall ou Firewall × 2",
-      desc: "Entra em um veículo/drone com adaptação de rigger. Exige VR e control rig."
-    },
-    {
-      id: "matrix-perception", name: "Matrix Perception", legal: true, access: "Outsider/User/Admin", type: "Major",
-      skill: "electronics", attr: "intuition", linked: null, page: 182,
-      test: "Eletrônica + Intuição vs. Vontade + Sleaze",
-      desc: "Analisa um ícone ou procura um ícone oculto. Para deckers/cyberjacks é uma ação Minor (p. 178).",
-      minorForDecker: true
-    },
-    {
-      id: "matrix-search", name: "Matrix Search", legal: true, access: "Outsider/User/Admin", type: "Major",
-      skill: "electronics", attr: "intuition", linked: null, page: 183,
-      test: "Eletrônica + Intuição (Estendido, 10 min)",
-      desc: "Busca informação pública na Matrix. Use a tabela de Legwork como referência."
-    },
-    {
-      id: "probe", name: "Probe", legal: false, access: "Outsider/User/Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: "Sleaze", page: 183,
-      test: "Cracking + Lógica vs. Vontade + Firewall ou Firewall × 2 (Estendido, 1 min)",
-      desc: "Cria um backdoor silencioso. Net hits viram bônus no Backdoor Entry. Duração típica: 10 − Rating do host em horas.",
-      osHits: true
-    },
-    {
-      id: "reboot-device", name: "Reboot Device", legal: true, access: "Admin", type: "Major",
-      skill: "electronics", attr: "logic", linked: null, page: 183,
-      test: "Eletrônica + Lógica vs. Vontade + Firewall ou Firewall × 2",
-      desc: "Desliga e reinicia o dispositivo. Ele volta ao fim da próxima rodada."
-    },
-    {
-      id: "reconfigure", name: "Reconfigure Matrix Attribute", legal: true, access: "Admin", type: "Minor",
-      skill: null, attr: null, linked: null, page: 183,
-      test: "Sem teste",
-      desc: "Troca os valores base de dois atributos da sua persona de Matrix, mesmo que venham de dispositivos diferentes."
-    },
-    {
-      id: "send-message", name: "Send Message", legal: true, access: "Outsider/User/Admin", type: "Minor",
-      skill: null, attr: null, linked: null, page: 183,
-      test: "Sem teste",
-      desc: "Envia mensagem curta, imagem ou arquivo para um commcode. Com DNI, pode ser mais longo."
-    },
-    {
-      id: "set-data-bomb", name: "Set Data Bomb", legal: false, access: "Admin", type: "Major",
-      skill: "electronics", attr: "logic", linked: null, page: 183,
-      test: "Eletrônica + Lógica vs. Device Rating × 2",
-      desc: "Instala uma Data Bomb em um arquivo. Rating até os net hits; dano = Rating × 4 de Matrix."
-    },
-    {
-      id: "snoop", name: "Snoop", legal: false, access: "Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: null, page: 185,
-      test: "Cracking + Lógica vs. Lógica + Firewall ou Data Processing + Firewall",
-      desc: "Intercepta o tráfego de Matrix do alvo enquanto você mantém acesso.",
-      osHits: true
-    },
-    {
-      id: "spoof-command", name: "Spoof Command", legal: false, access: "Outsider/User/Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: null, page: 185,
-      test: "Cracking + Lógica vs. Data Processing ou Pilot + Firewall",
-      desc: "Envia um comando que o dispositivo acredita vir do dono. Ele executa como próxima ação Major.",
-      osHits: true
-    },
-    {
-      id: "switch-mode", name: "Switch Interface Mode", legal: true, access: "Admin", type: "Minor",
-      skill: null, attr: null, linked: null, page: 185,
-      test: "Sem teste",
-      desc: "Alterna entre AR e VR."
-    },
-    {
-      id: "tarpit", name: "Tarpit", legal: false, access: "Outsider/User/Admin", type: "Major",
-      skill: "cracking", attr: "logic", linked: "Attack", page: 185,
-      test: "Cracking + Lógica vs. Data Processing + Firewall",
-      desc: "Causa 1 + net hits de dano e reduz o Data Processing do alvo na mesma quantidade. DP volta 1 por rodada.",
-      osHits: true, damage: "tarpit"
-    },
-    {
-      id: "trace-icon", name: "Trace Icon", legal: false, access: "Admin", type: "Major",
-      skill: "electronics", attr: "intuition", linked: null, page: 185,
-      test: "Eletrônica + Intuição vs. Vontade + Sleaze ou Firewall + Sleaze",
-      desc: "Descobre a localização física de um dispositivo ou persona. Não funciona em IC ou hosts sem local físico.",
-      osHits: true
-    }
-  ];
-
-  const QUALITIES = {
-    positive: [
-      { id: "ambidextrous", name: "Ambidextrous", cost: 4, desc: "Sem penalidade para usar a mão inábil." },
-      { id: "analytical-mind", name: "Analytical Mind", cost: 3, desc: "+1 Edge em qualquer teste baseado em Lógica." },
-      { id: "aptitude", name: "Aptitude (Perícia)", cost: 12, desc: "Máximo da perícia escolhida vira 10 (rank inicial 7)." },
-      { id: "blandness", name: "Blandness", cost: 8, desc: "−2 para lembrarem de você; mais difícil de seguir/notar." },
-      { id: "built-tough", name: "Built Tough", cost: 4, leveled: true, desc: "+1 caixa de Physical Condition Monitor por nível." },
-      { id: "catlike", name: "Catlike", cost: 12, desc: "+1 Edge em equilíbrio, quedas e aterrissagens." },
-      { id: "dermal-deposits", name: "Dermal Deposits", cost: 7, desc: "+1 Armor natural; unarmed causa (FOR/2)+1P." },
-      { id: "double-jointed", name: "Double-Jointed", cost: 12, desc: "+1 Edge para escapar, agarrar, flexibilidade e espaços apertados." },
-      { id: "elemental-resistance", name: "Elemental Resistance", cost: 12, desc: "+1 Edge antes da defesa contra um elemento escolhido." },
-      { id: "exceptional-attribute", name: "Exceptional Attribute", cost: 12, desc: "+1 no máximo de um atributo físico ou mental." },
-      { id: "first-impression", name: "First Impression", cost: 12, desc: "+1 Edge em testes sociais na primeira interação." },
-      { id: "gearhead", name: "Gearhead", cost: 10, desc: "+1 Edge em testes de Engenharia com veículos/drones." },
-      { id: "guts", name: "Guts", cost: 12, desc: "+1 Edge contra intimidação e medo." },
-      { id: "hardening", name: "Hardening", cost: 10, desc: "+1 Edge para resistir a dano elétrico e biofeedback." },
-      { id: "high-pain-tolerance", name: "High Pain Tolerance", cost: 7, desc: "Ignora 1 ponto de modificador por ferimento." },
-      { id: "home-ground", name: "Home Ground", cost: 10, desc: "+1 Edge em um território escolhido." },
-      { id: "human-looking", name: "Human-Looking", cost: 8, desc: "Passa por humano mesmo sendo outro metatipo." },
-      { id: "indomitable", name: "Indomitable", cost: 12, desc: "+1 Edge para resistir a controle mental e influência." },
-      { id: "jack-of-all-trades", name: "Jack of All Trades", cost: 12, desc: "Não sofre penalidade por perícia sem treino." },
-      { id: "natural-athlete", name: "Natural Athlete", cost: 12, desc: "+1 Edge em testes de Atletismo." },
-      { id: "natural-immunity", name: "Natural Immunity", cost: 12, desc: "+2 dados contra doenças e toxinas." },
-      { id: "photographic-memory", name: "Photographic Memory", cost: 12, desc: "+2 dados em testes de Memória." },
-      { id: "quick-healer", name: "Quick Healer", cost: 8, desc: "+2 dados para cura natural." },
-      { id: "toughness", name: "Toughness", cost: 12, desc: "+1 caixa de Physical Condition Monitor." },
-      { id: "will-to-live", name: "Will to Live", cost: 8, leveled: true, desc: "+2 caixas de Overflow por nível." }
+    attributes: [
+      { key: "body", name: "Corpo", short: "BOD", rating: 2, pool: "2", desc: "Resistência física, caixas de dano e testes de resistência a dano.", page: "p. 69" },
+      { key: "agility", name: "Agilidade", short: "AGI", rating: 4, pool: "4", desc: "Coordenação, pontaria, furtividade e testes físicos finos.", page: "p. 69" },
+      { key: "reaction", name: "Reação", short: "REA", rating: 3, pool: "3 (4)", desc: "Reflexos e iniciativa. O 4 entre parênteses vem do Wired Reflexes 1.", page: "p. 69" },
+      { key: "strength", name: "Força", short: "STR", rating: 1, pool: "1", desc: "Força bruta, dano corporal e capacidade de carga.", page: "p. 69" },
+      { key: "willpower", name: "Força de Vontade", short: "WIL", rating: 3, pool: "3", desc: "Resistência mental, dreno, Stun e concentração.", page: "p. 69" },
+      { key: "logic", name: "Lógica", short: "LOG", rating: 6, pool: "6", desc: "Raciocínio, Matrix, perícias técnicas e conhecimento.", page: "p. 69" },
+      { key: "intuition", name: "Intuição", short: "INT", rating: 4, pool: "4", desc: "Percepção, reação instintiva e iniciativa.", page: "p. 69" },
+      { key: "charisma", name: "Carisma", short: "CHA", rating: 3, pool: "3", desc: "Presença, sociabilidade e testes sociais.", page: "p. 69" }
     ],
-    negative: [
-      { id: "addiction", name: "Addiction", cost: 2, leveled: true, desc: "Não ganha/gasta Edge em abstinência; −2 dados e piora." },
-      { id: "allergy", name: "Allergy", cost: 8, desc: "Escolha alérgeno e severidade (2–20 Karma)." },
-      { id: "ar-vertigo", name: "AR Vertigo", cost: 10, desc: "Não ganha/gasta Edge em AR; enjoo." },
-      { id: "bad-luck", name: "Bad Luck", cost: 10, desc: "O GM pode forçar um rerrolar de um sucesso seu." },
-      { id: "bad-rep", name: "Bad Rep", cost: 8, desc: "Reputação ruim; −2 dados em testes sociais com quem a conhece." },
-      { id: "code-of-honor", name: "Code of Honor", cost: 10, desc: "Segue um código; quebrá-lo custa Edge e reputação." },
-      { id: "combat-paralysis", name: "Combat Paralysis", cost: 8, desc: "−2 dados de iniciativa e pode travar no primeiro round." },
-      { id: "dependents", name: "Dependents", cost: 4, leveled: true, desc: "Precisa sustentar alguém; custa tempo e nuyen." },
-      { id: "distinctive-style", name: "Distinctive Style", cost: 6, desc: "Fácil de lembrar e descrever; −2 para se esconder socialmente." },
-      { id: "enemy", name: "Enemy", cost: 6, leveled: true, desc: "Um inimigo com recursos caça você." },
-      { id: "glass-jaw", name: "Glass Jaw", cost: 4, leveled: true, desc: "−1 caixa de Stun Condition Monitor por nível." },
-      { id: "gremlins", name: "Gremlins", cost: 4, leveled: true, desc: "Falhas em tecnologia; glitches são piores." },
-      { id: "imposter-syndrome", name: "Imposter Syndrome", cost: 6, desc: "−2 dados quando questionado sobre sua competência." },
-      { id: "insomnia", name: "Insomnia", cost: 4, desc: "Precisa de menos sono, mas sofre fadiga." },
-      { id: "phobia", name: "Phobia", cost: 6, desc: "Medo específico; −2 dados (ou pior) perto do gatilho." },
-      { id: "prejudiced", name: "Prejudiced", cost: 6, desc: "−2 dados sociais contra um grupo escolhido." },
-      { id: "sinner", name: "SINner", cost: 6, desc: "Tem SIN registrado; rastreável e com obrigações." },
-      { id: "social-stress", name: "Social Stress", cost: 8, desc: "−2 dados em situações sociais específicas." },
-      { id: "uneducated", name: "Uneducated", cost: 8, desc: "Não pode usar perícias de Conhecimento sem treino." }
+
+    combat: {
+      physicalInit: "8 + 2D6",
+      matrixInit: "6 + 5D6",
+      attackRating: 15,
+      defenseRating: 3,
+      defensePool: { physical: 8, astral: 10, matrix: 3 },
+      minorActions: { physical: 3, astral: 3, matrix: 6 },
+      movement: { ground: "10/15/+1", water: "3/3/+1" },
+      ranges: "Close 0–3 m · Near 4–50 m · Medium 51–250 m · Far 251–500 m · Extreme 501+ m"
+    },
+
+    derived: [
+      { name: "Composure", value: "6", desc: "CHA 3 + WIL 3. Usado para manter a calma e resistir a pressão social." },
+      { name: "Judge Intentions", value: "7", desc: "CHA 3 + INT 4. Ler intenções e perceber mentiras." },
+      { name: "Lift / Carry", value: "5", desc: "Valor anotado na ficha para levantar e carregar peso." },
+      { name: "Memory", value: "10", desc: "Valor anotado na ficha para recordar informações." },
+      { name: "Resist Toxin", value: "5", desc: "BOD 2 + WIL 3 = 5, valor anotado na ficha." },
+      { name: "Defense Rating físico", value: "6", desc: "Corpo 2 + Armor jacket 4. É o DR usado contra ataques físicos." },
+      { name: "Iniciativa física", value: "8 + 2D6", desc: "REA 3 + INT 4 + 1 do Wired Reflexes, com 2D6 (1 base + 1 do Wired)." },
+      { name: "Iniciativa Matrix", value: "6 + 5D6", desc: "Bloco de combate da ficha. A persona detalhada também lista 6 + 3D6 em VR hot-sim (p. 178)." },
+      { name: "Attack Rating Matrix", value: "15", desc: "Attack 8 + Sleaze 7. Compare com o Defense Rating do alvo para ver quem ganha Edge (p. 179)." },
+      { name: "Defense Rating Matrix", value: "3", desc: "Data Processing 2 + Firewall 1, conforme a ficha. O cyberjack 5 fornece 8/7 se a mesa preferir." }
+    ],
+
+    conditions: {
+      physical: 10,
+      stun: 11,
+      matrix: 9,
+      healingPhysical: "BOD + BOD = 4",
+      healingStun: "BOD + WIL = 5",
+      resistPhysical: "BOD 2 + mod. 0 = 2",
+      drainResist: "WIL 3",
+      note: "Os monitores seguem os valores impressos na ficha (10 físicas, 11 de Stun e 9 de Matrix). Cada linha cheia impõe −1 dado aos testes, exceto resistência a dano (p. 38)."
+    },
+
+    qualities: [
+      {
+        name: "Analytical Mind",
+        type: "Positiva",
+        cost: 3,
+        page: "p. 70",
+        desc: "Você é um solucionador de problemas nato. Recebe um Edge bônus em qualquer teste baseado em Lógica. Ótimo para Cracking, Eletrônica e conhecimento técnico."
+      },
+      {
+        name: "Hardening",
+        type: "Positiva",
+        cost: 10,
+        page: "p. 73",
+        desc: "Sua forma física ajuda a absorver dano de Matrix. Recebe Edge bônus em testes de resistência a dano de Matrix e pode converter até 2 caixas de dano de Matrix em dano de Stun, protegendo a persona."
+      }
+    ],
+
+    skillGroups: [
+      { name: "Cracking", attr: "LOG", rating: 6, pool: 12, spec: "Cybercombat, Electronic Warfare, Hacking", page: "p. 94", desc: "Perícia para ações ilegais na Matrix: invadir, atacar personas, esconder-se e manipular dispositivos sem autorização. É a base do decker." },
+      { name: "Electronics", attr: "LOG", rating: 5, pool: 11, spec: "Computer, Hardware, Software", page: "p. 95", desc: "O lado legal da Matrix: usar commlinks, editar arquivos, pesquisar, consertar hardware e trabalhar com software." },
+      { name: "Firearms", attr: "AGI", rating: 2, pool: 6, spec: "—", page: "p. 96", desc: "Uso de armas de fogo, incluindo a Fichetti Security 600." },
+      { name: "Perception", attr: "INT", rating: 3, pool: 7, spec: "—", page: "p. 97", desc: "Notar detalhes, emboscadas, ícones escondidos e movimentação suspeita." },
+      { name: "Stealth", attr: "AGI", rating: 4, pool: 8, spec: "—", page: "p. 97", desc: "Mover-se sem ser visto ou ouvido. Combina com o Chameleon suit para se esconder." }
+    ],
+
+    untrained: [
+      { name: "Athletics", attr: "AGI", pool: 3, desc: "Correr, escalar, nadar e saltar. Sem treino, usa AGI âˆ’1." },
+      { name: "Close Combat", attr: "AGI", pool: 3, desc: "Lutar corpo a corpo. Sem treino, usa AGI âˆ’1." },
+      { name: "Con", attr: "CHA", pool: 2, desc: "Enganar e se passar por outra pessoa. Sem treino, usa CHA âˆ’1." },
+      { name: "Engineering", attr: "LOG", pool: 5, desc: "Consertar, construir e arrombar. Sem treino, usa LOG âˆ’1." },
+      { name: "Influence", attr: "CHA", pool: 2, desc: "Persuadir, intimidar e negociar. Sem treino, usa CHA âˆ’1." },
+      { name: "Outdoors", attr: "INT", pool: 3, desc: "Sobrevivência, rastreamento e orientação. Sem treino, usa INT −1." },
+      { name: "Piloting", attr: "REA", pool: 3, desc: "Dirigir e pilotar veículos. Sem treino, usa REA −1 (a ficha considera REA 4 com Wired Reflexes)." }
+    ],
+
+    knowledge: [
+      { name: "Cityspeak", type: "Idioma", page: "p. 99", desc: "Mistura de línguas de rua usada em Seattle e em outras sprawls. Serve para conversas informais e para não chamar atenção." },
+      { name: "Native Language", type: "Idioma", page: "p. 99", desc: "Idioma nativo do personagem; fluência total." },
+      { name: "Arquitetura da Matriz", type: "Conhecimento", page: "p. 97", desc: "Como hosts, grids, marks e IC se organizam. Ajuda a planejar invasões e a prever defesas." },
+      { name: "Cartéis", type: "Conhecimento", page: "p. 97", desc: "Estruturas, territórios e costumes dos cartéis criminosos. Útil para negociações e para saber com quem não se mexe." },
+      { name: "Engenharia de Software", type: "Conhecimento", page: "p. 97", desc: "Código, exploits, patches e desenvolvimento de programas. Ajuda a entender o que um sistema está fazendo." },
+      { name: "Grupos de Hackers", type: "Conhecimento", page: "p. 97", desc: "Crews, ideologias, reputações e esconderijos de hackers. Bom para conseguir aliados ou evitar inimigos." },
+      { name: "Sistemas de Segurança", type: "Conhecimento", page: "p. 97", desc: "Câmeras, sensores, maglocks, patrulhas e procedimentos corporativos. Ajuda a encontrar o ponto fraco de uma instalação." }
+    ],
+
+    augmentations: [
+      {
+        name: "Cybereyes",
+        rating: 5,
+        essence: 0.5,
+        page: "p. 285",
+        detail: "Image link · capacidade 16",
+        desc: "Olhos cibernéticos com visão 20/20, câmera integrada e capacidade para melhorias. Nesta ficha está instalado apenas o Image link, que exibe dados e AROs diretamente no campo de visão."
+      },
+      {
+        name: "Wired Reflexes",
+        rating: 1,
+        essence: 1.0,
+        page: "p. 287",
+        detail: "+1 REA · +1 dado de iniciativa · +1 ação menor",
+        desc: "Estimuladores neurais e adrenalina sintética deixam o mundo em câmera lenta. Ativar ou desativar manualmente gasta uma ação maior; sem fio, uma ação menor. É incompatível com outras melhorias de Reação ou iniciativa."
+      },
+      {
+        name: "Cyberjack",
+        rating: 5,
+        essence: 2.6,
+        page: "p. 283–284",
+        detail: "DP 8 · Firewall 7 · iniciativa +3 (p. 284) ou +2 (p. 177)",
+        desc: "O coração do decker. Fornece Data Processing e Firewall para a persona, funciona como datajack e libera Edge Actions de Matrix. O bônus de iniciativa aparece diferente no capítulo de equipamento e no capítulo de Matrix; o app usa o valor da ficha e permite ajuste."
+      },
+      {
+        name: "Datajack",
+        rating: "—",
+        essence: 0.1,
+        page: "p. 283",
+        detail: "Interface neural direta · cabo retrátil de 1 m",
+        desc: "Permite conectar-se diretamente a dispositivos por cabo universal. Também guarda arquivos e possibilita uma conversa privada por fibra ótica entre dois usuários."
+      }
+    ],
+
+    gear: [
+      { name: "DocWagon Gold (1 ano)", qty: 1, page: "p. 281", desc: "Contrato de emergência médica com equipe armada em menos de 10 minutos em áreas cobertas. Inclui biomonitor e resgate; serviços de reanimação e HTR custam extra." },
+      { name: "Lockpick kit", qty: 1, page: "p. 278", desc: "Ferramentas para abrir fechaduras mecânicas. Sem elas, arrombar uma fechadura comum fica bem mais difícil." },
+      { name: "Grapple Gun", qty: 1, page: "p. 280", desc: "Lança um gancho com corda até 60 m (corda comum/stealth) ou 100 m (microcorda). Tem guincho interno para puxar até 10 kg e pode ser usada sem treino como arma improvisada." },
+      { name: "Stealth rope", qty: 1, page: "p. 281", desc: "Corda difícil de ver que suporta até 400 kg. Com o bastão catalisador, vira pó em segundos e não deixa rastro. Exige luvas de rapel para não cortar as mãos." },
+      { name: "Medkit 3", qty: 5, page: "p. 281", desc: "Kit médico com medicamentos, bandagens e um sistema especialista que orienta o tratamento. Conta como Kit para testes de Biotech e dá +1 dado em cura quando sem fio. Cada uso consome um conjunto de suprimentos." },
+      { name: "Maglock 2", qty: 1, page: "p. 278", desc: "Fechadura eletromagnética de Rating 2. Pode ser aberta com cartão, biometria, RFID ou por arrombamento eletrônico." },
+      { name: "Maglock passkey 3", qty: 1, page: "p. 278", desc: "Chave-mestra para maglocks. Faz o leitor acreditar que um cartão legítimo foi passado; teste oposto entre o Rating da passkey e o do maglock. Recebe +1 de Rating quando usada sem fio." },
+      { name: "Munição 10× (Holdout/L.Pistol/Mach. Pistol)", qty: 4, page: "p. 252", desc: "Quatro lotes de 10 munições para pistolas leves, holdouts e machine pistols. A Fichetti usa munição de pistola leve." }
+    ],
+
+    weapons: [
+      {
+        name: "Fichetti Security 600",
+        type: "Pistola leve",
+        pool: 6,
+        dv: "2P",
+        ar: "11/10/7/–/–",
+        mode: "SA",
+        ammo: "30(c)",
+        page: "p. 252",
+        desc: "Pistola de segurança com carregador de 30 tiros, coronha dobrável e laser sight. É uma escolha clássica de decker: erra bastante e continua atirando.",
+        accessories: "Smartgun system (2×), silenciador, coldre de ocultação, 3 carregadores extras, laser sight, shock pads.",
+        wireless: "Contador digital de munição e ARO com o tipo de munição. Com DNI, você ganha uma ação menor extra no turno em que ejetar um carregador ou trocar o modo de tiro.",
+        modes: [
+          { name: "SA", ar: "11/10/7/–/–", dv: "2P", pool: 6 },
+          { name: "Shock pads (SS)", ar: "11/10/7/–/–", dv: "2P", pool: 6 },
+          { name: "SA com shock pads", ar: "9/8/5/–/–", dv: "3P", pool: 6 }
+        ]
+      },
+      {
+        name: "Unarmed",
+        type: "Corpo a corpo",
+        pool: 3,
+        dv: "2S",
+        ar: "5/–/–/–/–",
+        mode: "—",
+        ammo: "—",
+        page: "p. 110",
+        desc: "Ataque sem arma. Usa Close Combat (sem treino: AGI âˆ’1 = 3 dados) e causa dano de Stun.",
+        accessories: "—",
+        wireless: "—",
+        modes: []
+      }
+    ],
+
+    armor: [
+      { name: "Armor jacket", rating: 4, social: -3, page: "p. 266", desc: "Jaqueta de proteção discreta o suficiente para o dia a dia, mas não para eventos sociais ou prédios governamentais. É a armadura principal da ficha." },
+      { name: "Chameleon suit", rating: 2, social: -3, page: "p. 266", desc: "Macacão com polímero de rutênio e sensores que copiam o ambiente. Dá Edge bônus em testes de Furtividade para se esconder enquanto ativo; sem fio, aumenta o Defense Rating em 2." }
+    ],
+
+    vehicle: {
+      name: "Suzuki Mirage",
+      type: "Moto esportiva",
+      handling: "2/6",
+      acc: "29",
+      interval: "30",
+      speed: "260",
+      pilot: 1,
+      sensor: 1,
+      body: 4,
+      armor: 2,
+      dr: "1/2/–/–",
+      seats: 1,
+      page: "p. 295",
+      desc: "Moto de corrida popular entre go-gangs e velocistas. Rápida e barata, mas sem espaço para passageiros ou carga.",
+      skills: [
+        { name: "Evade", pool: 3 },
+        { name: "Perception", pool: 7 },
+        { name: "Pilot", pool: 3 },
+        { name: "Stealth", pool: 8 }
+      ],
+      notes: "Anti-theft system Rating 1. Nenhuma arma instalada. Ramming: 2P, AR 0."
+    },
+
+    contacts: [
+      { name: "Pai", type: "Criminal", connection: 3, loyalty: 3, desc: "Contato do submundo. Conexão 3 e Lealdade 3: conhece gente, move informações e consegue acesso a coisas que não aparecem em catálogo." },
+      { name: "Chinchila", type: "Matrix", connection: 3, loyalty: 3, desc: "Contato da comunidade Matrix. Útil para rumores de hosts, programas, ICE e movimento de hackers. Conexão 3, Lealdade 3." },
+      { name: "Raul Barragan", type: "Government", connection: 3, loyalty: 3, desc: "Contato governamental. Ajuda com licenças, burocracia, dados oficiais e informações que o Estado prefere manter guardadas. Conexão 3, Lealdade 3." }
+    ],
+
+    lifestyle: {
+      name: "Middle",
+      cost: "5.000 ¥ / mês",
+      months: 1,
+      page: "p. 57",
+      desc: "Água e luz 24h, polícia que atende de verdade, refeições decentes e baixa chance de assalto perto de casa. Não é luxo, mas é seguro — e segurança é raro na Sexta Era."
+    },
+
+    sin: {
+      name: "Cranio",
+      rating: 4,
+      licenses: 3,
+      page: "p. 272–273",
+      desc: "SIN falso de Rating 4 com três licenças. O Rating é usado contra sistemas de verificação; quanto maior, mais difícil de ser desmascarado. As licenças cobrem itens ou atividades restritas."
+    },
+
+    matrix: {
+      deck: { name: "Shiawase Cyber-6", dr: 5, attack: 8, sleaze: 7, slots: 10, page: "p. 284", desc: "Cyberdeck de alto padrão. Fornece Attack 8, Sleaze 7, Device Rating 5 e 10 slots de programa." },
+      jack: { name: "Cyberjack 5", d: 8, f: 7, page: "p. 283–284", desc: "Fornece Data Processing 8 e Firewall 7, além do bônus de iniciativa e das Matrix Edge Actions." },
+      comm: { name: "Erika Elite", dr: 4, d: 2, f: 1, slots: 2, page: "p. 284", desc: "Commlink de Rating 4 com Data Processing 2, Firewall 1 e 2 slots de programa." },
+      persona: {
+        attack: 8,
+        sleaze: 7,
+        dp: 2,
+        firewall: 1,
+        attackRating: 15,
+        defenseRating: 3,
+        cm: 9,
+        perception: 9,
+        arInit: "8 + 1D6",
+        vrInit: "6 + 2D6",
+        hotInit: "6 + 3D6",
+        quickInit: "6 + 5D6"
+      },
+      note: "A ficha monta a persona com Attack/Sleaze do Shiawase Cyber-6 e Data Processing/Firewall da Erika Elite (8/7/2/1). O cyberjack 5 aparece separado com D/F 8/7. O app segue os valores impressos na ficha; se a sua mesa usar o cyberjack para D/F, troque para 8/7 no ajuste de persona.",
+      programsNote: "A ficha não lista programas. O Shiawase Cyber-6 tem 10 slots; se você usar programas na mesa, anote os nomes no campo de notas do painel."
+    },
+
+    matrixActions: [
+      {
+        id: "matrix-perception",
+        name: "Matrix Perception",
+        type: "Menor",
+        legal: true,
+        test: "Electronics + Intuição",
+        pool: 9,
+        dv: "—",
+        page: "p. 178",
+        linked: "Sleaze",
+        desc: "Observa a Matrix ao redor: encontra ícones, marks, dispositivos ocultos e detalhes de um host. Para um decker, é uma ação menor. Ícones escondidos opõem Sleaze."
+      },
+      {
+        id: "data-spike",
+        name: "Data Spike",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "4",
+        page: "p. 181",
+        linked: "Attack",
+        desc: "Ataque direto contra uma persona ou dispositivo. Causa dano de Matrix; cada mark que você tem no alvo adiciona dano. Ação ilegal: aumenta o Overwatch Score."
+      },
+      {
+        id: "tarpit",
+        name: "Tarpit",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "1",
+        page: "p. 184",
+        linked: "Attack",
+        desc: "Prende dois ícones em um link de dados. O alvo não consegue se mover ou sair do host até quebrar o link. Causa pouco dano, mas controla o campo."
+      },
+      {
+        id: "hack-on-the-fly",
+        name: "Hack on the Fly",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "—",
+        page: "p. 180",
+        linked: "Sleaze",
+        desc: "Coloca uma mark em um alvo sem fazer barulho. O alvo resiste com Intuição + Firewall. Falhar pode gerar OS e alertar a defesa."
+      },
+      {
+        id: "brute-force",
+        name: "Brute Force",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "—",
+        page: "p. 180",
+        linked: "Attack",
+        desc: "Coloca uma mark na força, sem disfarce. O alvo resiste com Força de Vontade + Firewall. É barulhento e sempre chama atenção."
+      },
+      {
+        id: "backdoor-entry",
+        name: "Backdoor Entry",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "—",
+        page: "p. 180",
+        linked: "Sleaze",
+        desc: "Usa um backdoor criado com Probe para entrar com acesso Admin sem contar como acesso Admin ilegal. Exige preparação e um teste de Probe bem-sucedido."
+      },
+      {
+        id: "matrix-search",
+        name: "Matrix Search",
+        type: "Maior",
+        legal: true,
+        test: "Electronics + Lógica",
+        pool: 11,
+        dv: "—",
+        page: "p. 183",
+        linked: "—",
+        desc: "Pesquisa informação na Matrix. É um teste estendido; a dificuldade depende de quão obscura é a informação."
+      },
+      {
+        id: "edit-file",
+        name: "Edit File",
+        type: "Maior",
+        legal: true,
+        test: "Electronics + Lógica",
+        pool: 11,
+        dv: "—",
+        page: "p. 181",
+        linked: "—",
+        desc: "Cria, altera, copia ou apaga um arquivo ao qual você tem acesso. Pode ser usado para plantar evidências, corrigir registros ou sabotar dados."
+      },
+      {
+        id: "crack-file",
+        name: "Crack File",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "—",
+        page: "p. 180",
+        linked: "Attack",
+        desc: "Quebra a criptografia de um arquivo. Ação ilegal; o alvo pode resistir e o OS sobe."
+      },
+      {
+        id: "snoop",
+        name: "Snoop",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "—",
+        page: "p. 184",
+        linked: "Sleaze",
+        desc: "Escuta o fluxo de dados de um dispositivo. Serve para interceptar mensagens, comandos e telemetria."
+      },
+      {
+        id: "trace-icon",
+        name: "Trace Icon",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Intuição",
+        pool: 10,
+        dv: "—",
+        page: "p. 184",
+        linked: "Sleaze",
+        desc: "Descobre a localização física de um ícone. É o pesadelo de qualquer runner que ficou tempo demais na Matrix."
+      },
+      {
+        id: "spoof-command",
+        name: "Spoof Command",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "—",
+        page: "p. 184",
+        linked: "Sleaze",
+        desc: "Finge ser o dono de um dispositivo e envia um comando. Funciona melhor contra dispositivos com mark ou sem defesa ativa."
+      },
+      {
+        id: "control-device",
+        name: "Control Device",
+        type: "Maior",
+        legal: true,
+        test: "Electronics + Lógica",
+        pool: 11,
+        dv: "—",
+        page: "p. 180",
+        linked: "—",
+        desc: "Assume o controle de um dispositivo ligado à Matrix: câmera, drone, porta, veículo. Para dirigir, use Piloting; para atirar, use a perícia da arma."
+      },
+      {
+        id: "full-matrix-defense",
+        name: "Full Matrix Defense",
+        type: "Maior",
+        legal: true,
+        test: "Sem teste",
+        pool: 0,
+        dv: "—",
+        page: "p. 182",
+        linked: "—",
+        desc: "Foca toda a defesa na Matrix. Você não ataca, mas ganha dados extras para resistir a ataques até o próximo turno."
+      },
+      {
+        id: "reboot-device",
+        name: "Reboot Device",
+        type: "Maior",
+        legal: true,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "—",
+        page: "p. 183",
+        linked: "—",
+        desc: "Reinicia um dispositivo. Derruba marks, programas e conexões, mas também pode apagar dados e interromper o que você estava fazendo."
+      },
+      {
+        id: "jack-out",
+        name: "Jack Out",
+        type: "Maior",
+        legal: true,
+        test: "Sem teste",
+        pool: 0,
+        dv: "—",
+        page: "p. 182",
+        linked: "—",
+        desc: "Sai da Matrix. Se estiver em VR, pode sofrer dumpshock. Simples, mas nem sempre seguro."
+      },
+      {
+        id: "switch-interface",
+        name: "Switch Interface Mode",
+        type: "Menor",
+        legal: true,
+        test: "Sem teste",
+        pool: 0,
+        dv: "—",
+        page: "p. 184",
+        linked: "—",
+        desc: "Troca entre AR, VR frio e VR quente. Muda iniciativa, bônus e o tipo de dano que você sofre."
+      },
+      {
+        id: "check-os",
+        name: "Check Overwatch Score",
+        type: "Maior",
+        legal: true,
+        test: "Sem teste",
+        pool: 0,
+        dv: "—",
+        page: "p. 176",
+        linked: "—",
+        desc: "Descobre o seu Overwatch Score atual. O GM pode revelar o número exato ou apenas uma faixa."
+      }
+    ],
+
+    customActions: [
+      {
+        name: "IC Slicer (spec)",
+        type: "Maior",
+        legal: false,
+        test: "Cracking + Lógica",
+        pool: 12,
+        dv: "8",
+        ar: "15",
+        page: "ficha (p. 2)",
+        desc: "Ação anotada na ficha de Calavera, fora da lista do livro básico. Usa o pool de Cracking e causa 8 de dano de Matrix. Confirme com o GM o funcionamento exato na sua mesa."
+      }
+    ],
+
+    rules: [
+      {
+        title: "Overwatch Score (OS)",
+        page: "p. 176–178",
+        items: [
+          "Ações ilegais na Matrix aumentam o OS. O GM soma os hits do defensor ou o valor indicado pela ação.",
+          "Ao chegar a 40, a convergência acontece: o host descobre você e manda caçadores atrás da sua localização.",
+          "O OS pode ser reduzido com reboot de dispositivo, jack out ou reinício da persona, mas cada opção tem custo.",
+          "O programa Baby Monitor mostra o OS de graça; a ação Check Overwatch Score é uma ação maior."
+        ]
+      },
+      {
+        title: "Iniciativa & ações",
+        page: "p. 38, 178",
+        items: [
+          "Físico: 8 + 2D6 (REA 3 + INT 4 + 1 do Wired Reflexes, com 2D6).",
+          "Matrix: a ficha usa 6 + 5D6 no bloco de combate. A persona detalhada lista AR 8 + 1D6, VR 6 + 2D6 e VR hot 6 + 3D6.",
+          "Cada turno você tem 1 ação maior e 1 ação menor. Wired Reflexes 1 concede +1 ação menor.",
+          "A ficha anota 3 ações menores no físico e 6 na Matrix; use esses valores como referência de mesa."
+        ]
+      },
+      {
+        title: "Dano, cura e monitores",
+        page: "p. 38, 119–121",
+        items: [
+          "Monitores da ficha: 10 caixas físicas, 11 de Stun e 9 de Matrix.",
+          "Cada linha cheia impõe −1 dado a todos os testes, exceto resistência a dano.",
+          "Cura física: BOD + BOD = 4. Cura de Stun: BOD + WIL = 5. Medkit dá +1 dado quando sem fio.",
+          "Resistência a dano físico: BOD 2 + modificador. Resistência a dreno: WIL 3."
+        ]
+      },
+      {
+        title: "Dano de Matrix",
+        page: "p. 178, 284",
+        items: [
+          "Dano de Matrix vai para o Matrix Condition Monitor da persona/deck.",
+          "A cada 3 caixas cheias, âˆ’1 dado em testes de Matrix.",
+          "Quando o monitor enche, o deck é brickado. Se for headware, o usuário sofre 8P.",
+          "VR frio transforma dano de Matrix em Stun; VR quente transforma em dano físico. Biofeedback Filter ajuda a resistir."
+        ]
+      },
+      {
+        title: "Attack / Defense Rating",
+        page: "p. 178–179",
+        items: [
+          "Attack Rating = Attack + Sleaze. Na ficha: 8 + 7 = 15.",
+          "Defense Rating = Data Processing + Firewall. Na ficha: 2 + 1 = 3.",
+          "Se uma diferença de 4+ favorecer um lado, ele ganha 1 Edge na ação.",
+          "Exploit reduz o Defense Rating do alvo; Armor aumenta o seu."
+        ]
+      },
+      {
+        title: "Combate físico",
+        page: "p. 105–112",
+        items: [
+          "Fichetti Security 600: pool 6, DV 2P, AR 11/10/7, modo SA, 30 tiros.",
+          "Unarmed: pool 3, DV 2S, AR 5.",
+          "Faixas: Close 0–3 m, Near 4–50 m, Medium 51–250 m, Far 251–500 m, Extreme 501+ m.",
+          "Modificadores da ficha: SA âˆ’2/+1, BF estreito âˆ’4/+2, chamada âˆ’4/+2, mira +1; APDS +1/âˆ’1, explosiva +1."
+        ]
+      },
+      {
+        title: "Perícias & testes",
+        page: "p. 92–97",
+        items: [
+          "Perícias treinadas usam o Rating da perícia + atributo. Cracking 6 + LOG 6 = 12.",
+          "Perícias sem treino usam o atributo −1. Por isso Athletics 0 com AGI 4 = 3 dados.",
+          "Especializações dão +2 dados em uma área específica. A ficha não lista especializações ativas.",
+          "Analytical Mind dá Edge bônus em testes de Lógica; o app já mostra o bônus disponível no modal de rolagem."
+        ]
+      },
+      {
+        title: "Contatos, estilo de vida & SIN",
+        page: "p. 50–52, 57, 272–273",
+        items: [
+          "Contatos têm Conexão (rede e alcance) e Lealdade (disposição de ajudar), ambos de 1 a 12.",
+          "Conexão + Conexão define o que o contato sabe; Lealdade entra como modificador em Influence + Carisma para ver o quanto ele compartilha.",
+          "Middle custa 5.000 ¥ por mês e oferece segurança, utilidades e resposta policial decente.",
+          "Cranio é um SIN falso de Rating 4 com 3 licenças. O Rating é testado contra sistemas de verificação."
+        ]
+      }
     ]
   };
 
-  const GEAR = [
-    // Armaduras
-    { id: "armor-clothing", name: "Armor Clothing", cat: "Armadura", armor: 2, avail: 2, cost: 500, note: "Roupa blindada discreta (+2 DR)." },
-    { id: "armor-jacket", name: "Armor Jacket", cat: "Armadura", armor: 4, avail: 2, cost: 1000, note: "Jaqueta blindada (+4 DR)." },
-    { id: "armor-vest", name: "Armor Vest", cat: "Armadura", armor: 3, avail: 2, cost: 750, note: "Colete (+3 DR)." },
-    { id: "full-body-armor", name: "Full Body Armor", cat: "Armadura", armor: 5, avail: 4, cost: 2000, note: "Armadura completa (+5 DR), inclui capacete." },
-    { id: "helmet", name: "Helmet", cat: "Armadura", armor: 2, avail: 2, cost: 500, note: "+2 DR; combina com armadura." },
-    { id: "chameleon-suit", name: "Chameleon Suit", cat: "Armadura", armor: 2, avail: 4, cost: 2000, note: "+2 DR; camuflagem adaptativa." },
-
-    // Armas
-    { id: "ares-predator", name: "Ares Predator VI", cat: "Arma", dv: "3P", ar: "10/10/8", mode: "SA/BF", ammo: "15(c)", avail: 2, cost: 750, note: "Pistola pesada; favorita dos runners." },
-    { id: "colt-government", name: "Colt Government 2076", cat: "Arma", dv: "3P", ar: "10/8/6", mode: "SA", ammo: "14(c)", avail: 3, cost: 275, note: "Pistola pesada barata e confiável." },
-    { id: "beretta-101t", name: "Beretta 101T", cat: "Arma", dv: "2P", ar: "9/8/6", mode: "SA", ammo: "18(c)", avail: 2, cost: 250, note: "Pistola leve compacta." },
-    { id: "combat-knife", name: "Combat/Survival Knife", cat: "Arma", dv: "3P", ar: "8/2", mode: "—", ammo: "—", avail: 2, cost: 220, note: "Lâmina; alcance máximo 20 m." },
-    { id: "katana", name: "Katana", cat: "Arma", dv: "4P", ar: "10", mode: "—", ammo: "—", avail: 3, cost: 350, note: "Lâmina longa, elegante e letal." },
-    { id: "stun-baton", name: "Stun Baton", cat: "Arma", dv: "5S(e)", ar: "6", mode: "—", ammo: "—", avail: 2, cost: 600, note: "Bastão elétrico; causa Zapped." },
-
-    // Eletrônica
-    { id: "trodes", name: "Trodes", cat: "Eletrônica", avail: 1, cost: 70, note: "Interface neural por contato." },
-    { id: "ar-gloves", name: "AR Gloves", cat: "Eletrônica", avail: 1, cost: 150, note: "Manipulação tátil em AR." },
-    { id: "subvocal-mic", name: "Subvocal Microphone", cat: "Eletrônica", avail: 2, cost: 200, note: "Comunicação silenciosa." },
-    { id: "goggles-r4", name: "Óculos de Visão (Rating 4)", cat: "Eletrônica", avail: 2, cost: 2000, note: "Visão aumentada; capacidade para melhorias." },
-    { id: "earbuds-r3", name: "Earbuds (Rating 3)", cat: "Eletrônica", avail: 2, cost: 1500, note: "Áudio aumentado e filtros." },
-    { id: "micro-transceiver", name: "Micro-Transceiver", cat: "Eletrônica", avail: 1, cost: 500, note: "Comunicação curta e discreta." },
-    { id: "jammer-r4", name: "Area Jammer (Rating 4)", cat: "Eletrônica", avail: 4, cost: 800, note: "Ruído local; útil para fugir." },
-    { id: "white-noise-r4", name: "White Noise Generator (Rating 4)", cat: "Eletrônica", avail: 2, cost: 400, note: "Dificulta escutas e grampos." },
-
-    // Biotech
-    { id: "medkit-r3", name: "Medkit (Rating 3)", cat: "Biotech", avail: 3, cost: 750, note: "Kit médico; +3 dados em primeiros socorros." },
-    { id: "medkit-supplies", name: "Medkit Supplies", cat: "Biotech", avail: 1, cost: 100, note: "Repõe um kit usado." },
-    { id: "stim-patch-r3", name: "Stim Patch (Rating 3)", cat: "Biotech", avail: 3, cost: 75, note: "Remove 3 caixas de Stun por 10 minutos." },
-    { id: "trauma-patch", name: "Trauma Patch", cat: "Biotech", avail: 3, cost: 500, note: "Estabiliza automaticamente alguém incapacitado." },
-    { id: "biomonitor", name: "Biomonitor", cat: "Biotech", avail: 2, cost: 300, note: "Monitora sinais vitais e alerta o time." },
-
-    // Documentos e estilo de vida
-    { id: "fake-sin-r4", name: "Fake SIN (Rating 4)", cat: "Documentos", avail: 4, cost: 10000, note: "Identidade falsa boa." },
-    { id: "fake-license-r4", name: "Fake License (Rating 4)", cat: "Documentos", avail: 4, cost: 8000, note: "Licença falsa para porte/equipamento." },
-    { id: "lifestyle-low", name: "Lifestyle Low (1 mês)", cat: "Estilo de vida", avail: 1, cost: 2000, note: "Apartamento simples e seguro." },
-    { id: "lifestyle-middle", name: "Lifestyle Middle (1 mês)", cat: "Estilo de vida", avail: 1, cost: 5000, note: "Casa confortável e endereço estável." },
-    { id: "docwagon-gold", name: "DocWagon Gold (1 ano)", cat: "Estilo de vida", avail: 1, cost: 25000, note: "Extração médica de emergência." },
-
-    // Ciberware
-    { id: "datajack", name: "Datajack", cat: "Ciberware", essence: 0.1, avail: 2, cost: 1000, note: "Interface neural com cabo." },
-    { id: "headware-deck", name: "Implante de Cyberdeck", cat: "Ciberware", essence: 0.4, avail: 4, cost: 5000, note: "Converte o deck em headware. Deck brickado causa 8P." },
-    { id: "cybereyes-r2", name: "Cybereyes (Rating 2)", cat: "Ciberware", essence: 0.3, avail: 3, cost: 6000, note: "Olhos cibernéticos com capacidade para melhorias." },
-    { id: "smartlink", name: "Smartlink", cat: "Ciberware", essence: 0.2, avail: 3, cost: 4000, note: "Mira inteligente integrada." },
-
-    // Utilidades
-    { id: "backpack", name: "Backpack", cat: "Utilidades", avail: 1, cost: 50, note: "Carrega o kit." },
-    { id: "flashlight", name: "Flashlight", cat: "Utilidades", avail: 1, cost: 25, note: "Luz tática." },
-    { id: "survival-kit", name: "Survival Kit", cat: "Utilidades", avail: 2, cost: 200, note: "Kit básico de sobrevivência." },
-    { id: "grapple-gun", name: "Grapple Gun", cat: "Utilidades", avail: 2, cost: 500, note: "Corda e gancho para escalar." },
-    { id: "reagents", name: "Reagents (por dose)", cat: "Utilidades", avail: 1, cost: 20, note: "Não útil para decker, mas comum no time." }
-  ];
-
-  const IC = [
-    { name: "Acid", defense: "Vontade + Firewall", effect: "Reduz Firewall em 1 por net hit. Volta 1/minuto após sair do host." },
-    { name: "Binder", defense: "Vontade + Data Processing", effect: "Reduz Data Processing em 1 por net hit. Sem DP, não age." },
-    { name: "Black IC", defense: "Intuição + Firewall", effect: "Causa (Rating do host + net hits) de dano de Matrix e biofeedback." },
-    { name: "Blaster", defense: "Lógica + Firewall", effect: "Causa (Rating) de dano de Matrix e link-lock." },
-    { name: "Crash", defense: "Intuição + Firewall", effect: "Sem dano; trava um programa aleatório até reboot." },
-    { name: "Jammer", defense: "Vontade + Attack", effect: "Reduz Attack em 1 por net hit. Sem Attack, não age." },
-    { name: "Killer", defense: "Intuição + Firewall", effect: "Causa (net hits + Rating do host) de dano de Matrix." },
-    { name: "Marker", defense: "Vontade + Sleaze", effect: "Reduz Sleaze em 1 por net hit. Sem Sleaze, não age." },
-    { name: "Patrol", defense: "Vontade + Sleaze", effect: "Detecta intrusos; hits viram OS. Não causa dano." },
-    { name: "Scramble", defense: "Lógica + Firewall", effect: "Causa dano de Matrix e embaralha a interface." },
-    { name: "Sparky", defense: "Lógica + Firewall", effect: "Causa (Rating + net hits) de biofeedback." },
-    { name: "Tar Baby", defense: "Lógica + Firewall", effect: "Força link-lock no alvo." },
-    { name: "Track", defense: "Vontade + Sleaze", effect: "Descobre a localização física do alvo." }
-  ];
-
-  const NOISE = [
-    { situation: "Conexão direta (qualquer distância)", value: "0" },
-    { situation: "Até 100 m", value: "0" },
-    { situation: "100–1.000 m", value: "1" },
-    { situation: "1–10 km", value: "3" },
-    { situation: "10–100 km", value: "5" },
-    { situation: "Mais de 100 km", value: "8" },
-    { situation: "Vegetação densa", value: "1 por 5 m" },
-    { situation: "Água doce", value: "1 por 10 cm" },
-    { situation: "Água salgada", value: "1 por cm" },
-    { situation: "Terra/parede com metal", value: "1 por 5 m" },
-    { situation: "Zona de spam/estática", value: "Rating" },
-    { situation: "Jamming", value: "1 por hit" },
-    { situation: "Faraday", value: "Sem sinal" }
-  ];
-
-  window.SR = window.SR || {};
-  window.SR.DATA = {
-    ATTRS, METATYPES, PRIORITIES, DECKS, JACKS, COMMLINKS, PROGRAMS,
-    SKILLS, ACTIONS, QUALITIES, GEAR, IC, NOISE
-  };
+  window.SR.DATA = DATA;
 })();
+

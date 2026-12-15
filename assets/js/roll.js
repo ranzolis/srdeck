@@ -4,7 +4,6 @@
 (function () {
   "use strict";
   const U = window.SR.U;
-  const D = window.SR.DATA;
 
   const modalRoot = () => document.getElementById("modalRoot");
   let escHandler = null;
@@ -68,56 +67,27 @@
 
   /* ---------- Rolagem ---------- */
 
-  let activeRoll = null;
-
-  function actionParts(action) {
-    const c = SR.Store.state.character;
-    const k = SR.Calc.calc();
-    const parts = [];
-    const skill = D.SKILLS.find((s) => s.id === action.skill);
-    if (action.skill && skill) {
-      const rank = U.num(c.skills[action.skill]);
-      parts.push({ label: skill.name + " (rank)", value: rank });
-      const spec = (c.specializations || {})[action.skill];
-      if (spec && rank > 0) parts.push({ label: "Especialização: " + spec, value: 2 });
-    }
-    if (action.attr && D.ATTRS[action.attr]) {
-      parts.push({ label: D.ATTRS[action.attr].name, value: U.num(c.attributes[action.attr]) });
-    }
-    let penalty = k.noise;
-    if (k.matrixPenalty < 0) penalty += Math.abs(k.matrixPenalty);
-    return {
-      parts,
-      penalty,
-      edgeBonus: k.edgeBonus,
-      note: action.linked ? "Atributo ligado: " + action.linked : "",
-      linked: action.linked
-    };
-  }
-
   const Roll = {
-    actionParts,
-
     open(cfg) {
       cfg = Object.assign({
-        title: "Teste de Matrix",
+        title: "Teste",
         subtitle: "",
         parts: [],
         penalty: 0,
+        note: "",
+        page: "",
         allowEdge: true,
         edgeBonus: 0,
         action: null,
-        note: "",
         onDone: null
       }, cfg || {});
 
       const play = SR.Store.state.play;
-      const maxEdge = Math.max(0, U.num(SR.Store.state.character.attributes.edge));
-      let edgeUsed = 0;
+      const maxEdge = SR.Calc.calc().edgeMax;
+      let edgeSpent = 0;
       let adj = 0;
       let result = null;
-      let rolled = false;
-      let osAmount = 0;
+      let osAmount = 2;
       let osAdded = false;
 
       const container = UI.modal(
@@ -129,13 +99,10 @@
       if (!container) return;
       const content = container.querySelector("#rollContent");
 
-      function totalPool() {
-        const base = cfg.parts.reduce((s, p) => s + U.num(p.value), 0);
-        return Math.max(0, base + adj - U.num(cfg.penalty) + edgeUsed);
-      }
+      const base = () => cfg.parts.reduce((s, p) => s + U.num(p.value), 0);
+      const totalPool = () => Math.max(0, base() + adj - U.num(cfg.penalty) + edgeSpent);
 
       function paint() {
-        const base = cfg.parts.reduce((s, p) => s + U.num(p.value), 0);
         const pool = totalPool();
         const partsHtml = cfg.parts.map((p) =>
           '<span class="roll-parts-item">' + U.esc(p.label) + " <span>" + U.signed(U.num(p.value)) + "</span></span>"
@@ -144,10 +111,10 @@
         let body = '<div class="roll-parts mb-8">' + (partsHtml || '<span class="dim">Sem componentes</span>') + "</div>";
 
         body += '<div class="metric-list">';
-        body += '<div class="metric"><span class="m-label">Base</span><span class="m-value">' + base + "</span></div>";
+        body += '<div class="metric"><span class="m-label">Base</span><span class="m-value">' + base() + "</span></div>";
         if (adj) body += '<div class="metric"><span class="m-label">Ajuste manual</span><span class="m-value neon">' + U.signed(adj) + "</span></div>";
-        if (cfg.penalty) body += '<div class="metric"><span class="m-label">Penalidades (ruído/dano)</span><span class="m-value danger">−' + U.num(cfg.penalty) + "</span></div>";
-        if (edgeUsed) body += '<div class="metric"><span class="m-label">Edge gasto</span><span class="m-value gold">+' + edgeUsed + " dado(s)</span></div>";
+        if (cfg.penalty) body += '<div class="metric"><span class="m-label">Penalidades (dano/ruído)</span><span class="m-value danger">−' + U.num(cfg.penalty) + "</span></div>";
+        if (edgeSpent) body += '<div class="metric"><span class="m-label">Edge convertido em dados</span><span class="m-value gold">+' + edgeSpent + "</span></div>";
         body += '<div class="metric"><span class="m-label strong">Pool total</span><span class="m-value neon big">' + pool + "D6</span></div>";
         body += "</div>";
 
@@ -156,7 +123,8 @@
             (cfg.edgeBonus > 0 ? "Vantagem tática: +1 Edge disponível nesta ação (Attack Rating ≥ defesa +4)." :
               "Desvantagem tática: a defesa do alvo é ≥ 4 acima do seu Attack Rating (o alvo ganha Edge).") + "</p>";
         }
-        if (cfg.linked) body += '<p class="tiny dim mt-8">Ação ligada a ' + U.esc(cfg.linked) + ".</p>";
+        if (cfg.note) body += '<p class="tiny dim mt-8">' + U.esc(cfg.note) + "</p>";
+        if (cfg.page) body += '<p class="tiny dim mt-8">Referência: ' + U.esc(cfg.page) + "</p>";
 
         if (!result) {
           body += '<div class="row wrap between mt-16">';
@@ -167,10 +135,11 @@
           if (cfg.allowEdge && maxEdge > 0) {
             body += '<div class="row gap-8"><span class="tiny dim">Edge ' + play.edge + "/" + maxEdge + "</span>" +
               '<button class="btn square sm" data-act="edge-" aria-label="Menos um Edge">−</button>' +
-              '<span class="mono gold">+' + edgeUsed + "</span>" +
+              '<span class="mono gold">+' + edgeSpent + "</span>" +
               '<button class="btn square sm gold" data-act="edge+" aria-label="Mais um Edge">+</button></div>';
           }
           body += "</div>";
+          body += '<p class="tiny dim mt-8">1 Edge = +1 dado nesta rolagem (atalho de mesa; o livro permite outros usos de Edge).</p>';
           body += '<div class="btn-row mt-16"><button class="btn primary grow" id="rollBtn" style="flex:1">Rolar ' + pool + "D6</button>" +
             '<button class="btn ghost" data-act="reset">Limpar</button></div>';
         } else {
@@ -192,9 +161,8 @@
 
           const illegal = cfg.action && cfg.action.legal === false;
           if (illegal) {
-            osAmount = osAmount || result.hits;
             body += '<div class="panel" style="margin-top:12px;padding:12px;background:rgba(255,77,94,.06);box-shadow:none">' +
-              '<div class="row between wrap gap-8"><span class="small">Ação ilegal: adicionar OS pelos hits do defensor</span>' +
+              '<div class="row between wrap gap-8"><span class="small">Ação ilegal: OS ganho pelos hits do defensor</span>' +
               '<div class="row gap-6">' +
               (osAdded ? '<span class="badge illegal">OS +' + osAmount + " registrado</span>" :
                 '<button class="btn square sm" data-act="os-">−</button>' +
@@ -213,27 +181,22 @@
 
         const rb = content.querySelector("#rollBtn");
         if (rb) rb.addEventListener("click", doRoll);
-        if (cfg.onDone && result) {
-          // callback disparado uma vez por rolagem
-          if (!content.dataset.done) {
-            content.dataset.done = "1";
-            cfg.onDone(result);
-          }
-        } else {
-          delete content.dataset.done;
+        if (cfg.onDone && result && !content.dataset.done) {
+          content.dataset.done = "1";
+          cfg.onDone(result);
         }
       }
 
       function doRoll() {
         const pool = totalPool();
-        if (edgeUsed > 0) {
-          play.edge = Math.max(0, play.edge - edgeUsed);
-          edgeUsed = 0;
+        if (edgeSpent > 0) {
+          play.edge = Math.max(0, play.edge - edgeSpent);
+          edgeSpent = 0;
         }
         result = U.rollPool(pool);
-        rolled = true;
         SR.Store.save();
-        SR.App && SR.App.updateHeader && SR.App.updateHeader();
+        if (SR.App && SR.App.refresh) SR.App.refresh();
+        else if (SR.App && SR.App.updateHeader) SR.App.updateHeader();
         paint();
       }
 
@@ -243,28 +206,25 @@
         const act = btn.dataset.act;
         if (act === "adj+") { adj++; paint(); }
         else if (act === "adj-") { adj--; paint(); }
-        else if (act === "edge+") { if (edgeUsed < maxEdge && edgeUsed < 6) { edgeUsed++; paint(); } }
-        else if (act === "edge-") { if (edgeUsed > 0) { edgeUsed--; paint(); } }
-        else if (act === "reset") { adj = 0; edgeUsed = 0; result = null; paint(); }
-        else if (act === "again") { result = null; rolled = false; paint(); }
+        else if (act === "edge+") {
+          const available = Math.max(0, U.num(play.edge) - edgeSpent);
+          if (available > 0 && edgeSpent < 6) { edgeSpent++; paint(); }
+        }
+        else if (act === "edge-") { if (edgeSpent > 0) edgeSpent--; paint(); }
+        else if (act === "reset") { adj = 0; edgeSpent = 0; result = null; paint(); }
+        else if (act === "again") { result = null; paint(); }
         else if (act === "os+") { osAmount++; paint(); }
         else if (act === "os-") { osAmount = Math.max(0, osAmount - 1); paint(); }
         else if (act === "osAdd") {
           if (osAdded) return;
           if (SR.addOS) SR.addOS(osAmount, cfg.title);
           osAdded = true;
-          SR.UI.toast("Overwatch", "+" + osAmount + " de OS registrado.", "danger");
+          UI.toast("Overwatch", "+" + osAmount + " de OS registrado.", "danger");
           if (SR.App && SR.App.refresh) SR.App.refresh();
           paint();
         }
       });
 
-      // Edge disponível atualizado em tempo real
-      if (cfg.edgeBonus > 0) {
-        // bônus informativo; jogador pode usar Edge normalmente
-      }
-
-      activeRoll = { paint };
       paint();
     },
 
@@ -273,6 +233,49 @@
         title: title || "Teste",
         parts: [{ label: "Pool", value: pool }]
       }, opts || {}));
+    },
+
+    /* Iniciativa = base + soma dos dados (não conta hits). */
+    initiative(cfg) {
+      cfg = Object.assign({ base: 0, dice: 1, title: "Iniciativa", note: "" }, cfg || {});
+      let dice = [];
+      let total = 0;
+
+      const container = UI.modal(
+        '<div class="modal-head"><div><h3>' + U.esc(cfg.title) + "</h3>" +
+        '<p class="muted small mb-0">' + cfg.base + " + " + cfg.dice + "D6</p></div>" +
+        '<button class="modal-close" data-close aria-label="Fechar">×</button></div>' +
+        '<div id="initContent"></div>'
+      );
+      if (!container) return;
+      const content = container.querySelector("#initContent");
+
+      function roll() {
+        dice = [];
+        for (let i = 0; i < cfg.dice; i++) dice.push(1 + Math.floor(Math.random() * 6));
+        const sum = dice.reduce((a, b) => a + b, 0);
+        total = cfg.base + sum;
+
+        const ones = dice.filter((d) => d === 1).length;
+        const glitch = ones >= Math.ceil(dice.length / 2) && dice.length > 0;
+
+        content.innerHTML =
+          '<div class="initiative-big"><span class="val">' + total + '</span>' +
+            '<span class="dice">' + cfg.base + " + " + sum + "</span>" +
+            '<span class="lbl">total</span></div>' +
+          '<div class="dice-row">' + dice.map((d) => '<span class="die">' + d + "</span>").join("") + "</div>" +
+          '<p class="tiny dim">Dados: ' + dice.join(" + ") + " = " + sum + " · " + dice.length + "D6</p>" +
+          (glitch ? '<p class="tiny danger">Glitch na iniciativa: o GM decide a complicação.</p>' : "") +
+          (cfg.note ? '<p class="tiny dim mt-8">' + U.esc(cfg.note) + "</p>" : "") +
+          '<div class="btn-row mt-16"><button class="btn primary" id="initAgain" style="flex:1">Rolar de novo</button>' +
+          '<button class="btn ghost" data-close>Fechar</button></div>';
+
+        const again = content.querySelector("#initAgain");
+        if (again) again.addEventListener("click", roll);
+        if (cfg.onDone) cfg.onDone(total, dice);
+      }
+
+      roll();
     }
   };
 
