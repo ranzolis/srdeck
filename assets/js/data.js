@@ -99,11 +99,11 @@
     ],
 
     untrained: [
-      { name: "Athletics", attr: "AGI", pool: 3, desc: "Correr, escalar, nadar e saltar. Sem treino, usa AGI âˆ’1." },
-      { name: "Close Combat", attr: "AGI", pool: 3, desc: "Lutar corpo a corpo. Sem treino, usa AGI âˆ’1." },
-      { name: "Con", attr: "CHA", pool: 2, desc: "Enganar e se passar por outra pessoa. Sem treino, usa CHA âˆ’1." },
-      { name: "Engineering", attr: "LOG", pool: 5, desc: "Consertar, construir e arrombar. Sem treino, usa LOG âˆ’1." },
-      { name: "Influence", attr: "CHA", pool: 2, desc: "Persuadir, intimidar e negociar. Sem treino, usa CHA âˆ’1." },
+      { name: "Athletics", attr: "AGI", pool: 3, desc: "Correr, escalar, nadar e saltar. Sem treino, usa AGI −1." },
+      { name: "Close Combat", attr: "AGI", pool: 3, desc: "Lutar corpo a corpo. Sem treino, usa AGI −1." },
+      { name: "Con", attr: "CHA", pool: 2, desc: "Enganar e se passar por outra pessoa. Sem treino, usa CHA −1." },
+      { name: "Engineering", attr: "LOG", pool: 5, desc: "Consertar, construir e arrombar. Sem treino, usa LOG −1." },
+      { name: "Influence", attr: "CHA", pool: 2, desc: "Persuadir, intimidar e negociar. Sem treino, usa CHA −1." },
       { name: "Outdoors", attr: "INT", pool: 3, desc: "Sobrevivência, rastreamento e orientação. Sem treino, usa INT −1." },
       { name: "Piloting", attr: "REA", pool: 3, desc: "Dirigir e pilotar veículos. Sem treino, usa REA −1 (a ficha considera REA 4 com Wired Reflexes)." }
     ],
@@ -192,7 +192,7 @@
         mode: "—",
         ammo: "—",
         page: "p. 110",
-        desc: "Ataque sem arma. Usa Close Combat (sem treino: AGI âˆ’1 = 3 dados) e causa dano de Stun.",
+        desc: "Ataque sem arma. Usa Close Combat (sem treino: AGI −1 = 3 dados) e causa dano de Stun.",
         accessories: "—",
         wireless: "—",
         modes: []
@@ -541,7 +541,7 @@
         page: "p. 178, 284",
         items: [
           "Dano de Matrix vai para o Matrix Condition Monitor da persona/deck.",
-          "A cada 3 caixas cheias, âˆ’1 dado em testes de Matrix.",
+          "A cada 3 caixas cheias, −1 dado em testes de Matrix.",
           "Quando o monitor enche, o deck é brickado. Se for headware, o usuário sofre 8P.",
           "VR frio transforma dano de Matrix em Stun; VR quente transforma em dano físico. Biofeedback Filter ajuda a resistir."
         ]
@@ -563,7 +563,7 @@
           "Fichetti Security 600: pool 6, DV 2P, AR 11/10/7, modo SA, 30 tiros.",
           "Unarmed: pool 3, DV 2S, AR 5.",
           "Faixas: Close 0–3 m, Near 4–50 m, Medium 51–250 m, Far 251–500 m, Extreme 501+ m.",
-          "Modificadores da ficha: SA âˆ’2/+1, BF estreito âˆ’4/+2, chamada âˆ’4/+2, mira +1; APDS +1/âˆ’1, explosiva +1."
+          "Modificadores da ficha: SA −2/+1, BF estreito −4/+2, chamada −4/+2, mira +1; APDS +1/−1, explosiva +1."
         ]
       },
       {
