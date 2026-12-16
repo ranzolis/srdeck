@@ -810,6 +810,169 @@ details.acc .acc-body { padding: 0 12px 12px; color: var(--muted); font-size: 0.
   .ammo-track { grid-template-columns: repeat(6, 1fr); }
 }
 
+/* ============================================================
+   v3 — refino mobile-first (celular, ≤620px)
+   ============================================================ */
+@media (max-width: 620px) {
+  /* ritmo geral */
+  body { font-size: 15px; }
+  .container { width: calc(100% - 24px); }
+  .view { padding: 14px 0 44px; }
+  .section-title { margin-bottom: 10px; gap: 8px; }
+  .section-title h2 { font-size: 1.02rem; letter-spacing: 0.1em; }
+  .panel { padding: 14px 13px; border-radius: 14px; }
+  .panel-head { margin-bottom: 10px; gap: 8px; }
+  .panel-title { font-size: 0.86rem; letter-spacing: 0.08em; gap: 7px; }
+  .panel-kicker { font-size: 0.56rem; letter-spacing: 0.14em; }
+  .panel-sub { font-size: 0.8rem; margin: -4px 0 10px; }
+  .mb-16 { margin-bottom: 12px; }
+  .greca { height: 9px; opacity: 0.4; }
+
+  /* topbar compacta */
+  .topbar-inner { padding: calc(7px + env(safe-area-inset-top)) 0 7px; gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 9px; }
+  .brand-mark svg { width: 24px; height: 24px; }
+  .brand-title { font-size: 1.02rem; letter-spacing: 0.12em; }
+  .header-stats { gap: 4px; }
+  .header-stats .stat-chip { padding: 4px 8px; gap: 4px; min-height: 34px; border-radius: 9px; }
+  .header-stats .stat-chip .k { font-size: 0.46rem; letter-spacing: 0.1em; }
+  .header-stats .stat-chip .v { font-size: 0.72rem; }
+  #btnSettings { width: 34px; height: 34px; min-height: 34px; border-radius: 9px; }
+
+  /* abas: 5 colunas iguais, ícone em cima do rótulo */
+  .tabbar-inner { gap: 0; overflow: visible; }
+  .tab {
+    flex: 1 1 0; min-width: 0;
+    flex-direction: column; justify-content: center; gap: 2px;
+    padding: 7px 2px 6px;
+    font-size: 0.6rem; letter-spacing: 0.02em;
+    border-bottom-width: 2px;
+  }
+  .tab .ico { width: 15px; height: 15px; }
+  .tab .tab-label, .tab[data-short]::after { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+  /* painel: OS e iniciativa primeiro no celular */
+  .dashboard { display: flex; flex-direction: column; gap: 12px; }
+  .dashboard > .dashboard-col { display: contents; }
+  .dashboard .panel-os { order: 1; }
+  .dashboard .panel-init { order: 2; }
+  .dashboard .panel-health { order: 3; }
+  .dashboard .panel-rolls { order: 4; }
+  .dashboard .panel-edge { order: 5; }
+  .dashboard .panel-ident { order: 6; }
+  .dashboard .panel-notes { order: 7; }
+
+  /* identidade compacta */
+  .identity { gap: 10px; align-items: flex-start; }
+  .identity-avatar { width: 56px; height: 56px; flex-basis: 56px; border-radius: 12px; }
+  .identity-avatar svg { width: 38px; height: 38px; }
+  .identity h2 { font-size: 1.28rem; }
+  .identity .handle { font-size: 0.72rem; letter-spacing: 0.08em; }
+  .identity .meta { font-size: 0.76rem; line-height: 1.4; margin-bottom: 6px; }
+  .identity .badge { font-size: 0.55rem; padding: 2px 6px; }
+  .metric-rows { gap: 0 !important; }
+  .metric-rows > div {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    padding: 6px 0; border-bottom: 1px dashed rgba(58, 36, 82, 0.4);
+  }
+  .metric-rows > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .metric-rows p { text-align: right; margin: 0; }
+
+  /* monitores de condição: caixas grandes e alinhadas */
+  .cond-block { padding: 9px 10px; }
+  .cond-track { gap: 4px; flex-wrap: nowrap; }
+  .cond-box { width: auto; flex: 1 1 0; min-width: 0; max-width: 48px; height: 30px; }
+  .cond-name { font-size: 0.7rem; }
+  .cond-count { font-size: 0.68rem; }
+
+  /* OS em duas colunas compactas */
+  .os-card { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; justify-items: stretch; text-align: left; }
+  .os-ring { width: 104px; height: 104px; }
+  .os-ring::before { inset: 9px; }
+  .os-value { font-size: 1.7rem; }
+  .os-max { font-size: 0.58rem; }
+  .os-caption { font-size: 0.52rem; letter-spacing: 0.1em; }
+  .os-meta { width: auto; gap: 8px; }
+  .os-quick { justify-content: flex-start; gap: 5px; }
+  .os-quick .btn { flex: 1 1 auto; padding: 6px 8px; }
+  .os-log { max-height: 92px; font-size: 0.66rem; }
+
+  /* iniciativa lado a lado */
+  .init-duo { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .init-duo .initiative-big { gap: 4px; }
+  .init-duo .initiative-big .val { font-size: 1.55rem; }
+  .init-duo .initiative-big .dice { font-size: 0.76rem; }
+  .init-duo .btn { font-size: 0.64rem; padding: 8px 6px; letter-spacing: 0.06em; }
+
+  /* métricas e valores longos */
+  .metric { flex-wrap: wrap; padding: 7px 0; font-size: 0.82rem; gap: 2px 10px; }
+  .metric .m-value { white-space: normal; text-align: right; }
+  .initiative-big .val { font-size: 1.9rem; }
+
+  /* rolagens rápidas em duas colunas */
+  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .quick-btn { padding: 9px; }
+  .qb-name { font-size: 0.7rem; }
+  .qb-pool { font-size: 0.78rem; }
+  .qb-desc { font-size: 0.62rem; }
+
+  /* atributos em quatro colunas */
+  .attr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .attr-tile { padding: 8px 4px; border-radius: 10px; }
+  .attr-name { font-size: 0.58rem; }
+  .attr-val { font-size: 1.3rem; }
+
+  /* grid-3 vira lista de linhas, sem buracos */
+  .panel .grid-3 { gap: 8px; }
+  .panel .grid-3 .asdf-val { font-size: 1.5rem; }
+
+  /* equipamento / itens */
+  .item-card { padding: 11px; gap: 6px; }
+  .item-head { flex-direction: row; align-items: flex-start; gap: 8px; }
+  .item-head h3 { font-size: 0.88rem; }
+  .item-desc { font-size: 0.8rem; }
+  .page-tag { font-size: 0.56rem; padding: 1px 6px; flex: 0 0 auto; }
+  .item-card .metric .m-label { font-size: 0.6rem; }
+  .item-card .metric .m-value { font-size: 0.78rem; }
+  .ammo-track { grid-template-columns: repeat(10, 1fr); gap: 3px; }
+  .ammo-pip { height: 14px; }
+
+  /* ações / filtros */
+  .action-card { padding: 12px; gap: 8px; }
+  .action-card h3 { font-size: 0.92rem; }
+  .action-card .a-desc { font-size: 0.78rem; }
+  .action-grid { grid-template-columns: 1fr; }
+  .search-wrap { min-width: 0; }
+  .chip { padding: 6px 10px; font-size: 0.72rem; }
+
+  /* tabelas de regras cabem na tela */
+  table.data { min-width: 0; font-size: 0.76rem; }
+  table.data th { padding: 7px 8px; font-size: 0.56rem; }
+  table.data td { padding: 7px 8px; }
+  details.acc summary { padding: 9px 11px; font-size: 0.8rem; }
+  details.acc .acc-body { padding: 0 11px 11px; font-size: 0.8rem; }
+  .rule-list { font-size: 0.78rem; }
+
+  /* modais como folha inferior */
+  .modal-backdrop { place-items: end center; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); }
+  .modal { width: 100%; max-height: 86vh; padding: 16px; border-radius: 18px; }
+  .modal-foot { flex-wrap: wrap; }
+  .modal-foot .btn { flex: 1 1 auto; }
+  .die { width: 32px; height: 32px; font-size: 0.9rem; }
+
+  /* rodapé discreto */
+  .footer { font-size: 0.66rem; padding: 14px 0 20px; }
+}
+
+@media (max-width: 360px) {
+  .init-duo { grid-template-columns: 1fr; }
+  .quick-grid { grid-template-columns: 1fr; }
+  .os-card { grid-template-columns: 90px minmax(0, 1fr); }
+  .os-ring { width: 90px; height: 90px; }
+  .os-value { font-size: 1.45rem; }
+  .tab { font-size: 0.55rem; }
+}
+
 @media print {
   body { background: #fff; color: #111; }
   body::before, .topbar, .tabbar, .footer, .btn, #toasts, .modal-backdrop { display: none !important; }

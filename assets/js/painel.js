@@ -79,9 +79,9 @@
         '<div class="dashboard">' +
 
           /* coluna esquerda */
-          '<div class="stack">' +
+          '<div class="stack dashboard-col">' +
 
-            '<section class="panel accent-neon">' +
+            '<section class="panel accent-neon panel-ident">' +
               '<div class="identity">' +
                 '<div class="identity-avatar"><svg aria-hidden="true"><use href="#i-skull"></use></svg></div>' +
                 '<div class="grow"><h2>' + U.esc(id.alias) + '</h2>' +
@@ -96,14 +96,14 @@
                 "</div>" +
               "</div>" +
               '<div class="greca mt-16"></div>' +
-              '<div class="grid-3 mt-8">' +
+              '<div class="grid-3 metric-rows mt-8">' +
                 '<div><div class="panel-kicker">Idade / porte</div><p class="small muted mb-0">' + U.esc(id.age) + " · " + U.esc(id.height) + " · " + U.esc(id.weight) + "</p></div>" +
                 '<div><div class="panel-kicker">Heat / Reputação</div><p class="small muted mb-0">' + id.heat + " · " + id.reputation + "</p></div>" +
                 '<div><div class="panel-kicker">Estilo</div><p class="small muted mb-0">' + U.esc(D.lifestyle.name) + " · " + U.esc(D.sin.name) + " R" + D.sin.rating + "</p></div>" +
               "</div>" +
             "</section>" +
 
-            '<section class="panel accent-magenta">' +
+            '<section class="panel accent-magenta panel-health">' +
               '<div class="panel-head"><div><div class="panel-kicker">Saúde</div>' +
               '<h2 class="panel-title"><span class="dot magenta"></span>Monitores de condição</h2></div>' +
               '<span class="badge ' + (k.conditionPenalty ? "illegal" : "legal") + '">' + (k.conditionPenalty ? "−" + k.conditionPenalty + " dados" : "sem penalidade") + "</span></div>" +
@@ -121,7 +121,7 @@
               "</div>" +
             "</section>" +
 
-            '<section class="panel">' +
+            '<section class="panel panel-rolls">' +
               '<div class="panel-head"><div><div class="panel-kicker">Rolagens rápidas</div>' +
               '<h2 class="panel-title"><span class="dot"></span>Perícias &amp; defesa</h2></div>' +
               '<span class="badge">penalidade −' + k.conditionPenalty + "</span></div>" +
@@ -140,9 +140,9 @@
           "</div>" +
 
           /* coluna direita */
-          '<div class="stack">' +
+          '<div class="stack dashboard-col">' +
 
-            '<section class="panel accent-gold">' +
+            '<section class="panel accent-gold panel-os">' +
               '<div class="panel-head"><div><div class="panel-kicker">GOD</div>' +
               '<h2 class="panel-title"><span class="dot gold"></span>Overwatch Score</h2></div>' +
               '<span class="badge ' + (p.os >= 30 ? "illegal" : p.os >= 20 ? "gold" : "legal") + '">' +
@@ -167,7 +167,7 @@
               "</div>" +
             "</section>" +
 
-            '<section class="panel accent-neon">' +
+            '<section class="panel accent-neon panel-init">' +
               '<div class="panel-head"><div><div class="panel-kicker">Combate</div>' +
               '<h2 class="panel-title"><span class="dot"></span>Iniciativa &amp; defesa</h2></div></div>' +
               '<div class="init-duo">' +
@@ -194,7 +194,7 @@
               (p.lastInit ? '<p class="tiny dim mt-8 mb-0">Última iniciativa: <span class="mono gold">' + p.lastInit + "</span></p>" : "") +
             "</section>" +
 
-            '<section class="panel">' +
+            '<section class="panel panel-edge">' +
               '<div class="panel-head"><div><div class="panel-kicker">Sorte</div>' +
               '<h2 class="panel-title"><span class="dot gold"></span>Edge</h2></div>' +
               '<span class="badge gold">' + p.edge + " / " + id.edgeMax + "</span></div>" +
@@ -206,7 +206,7 @@
               "</div>" +
             "</section>" +
 
-            '<section class="panel">' +
+            '<section class="panel panel-notes">' +
               '<div class="panel-head"><div><div class="panel-kicker">Mesa</div>' +
               '<h2 class="panel-title"><span class="dot"></span>Notas da sessão</h2></div></div>' +
               '<textarea id="sessionNotes" rows="4" placeholder="Marks, alvos, combinados com o GM, nomes de NPCs…">' + U.esc(p.notes) + "</textarea>" +
