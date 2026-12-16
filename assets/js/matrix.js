@@ -39,6 +39,38 @@
       const k = SR.Calc.calc();
       const mode = k.modeKey;
 
+      const slots = D.matrix.deck.slots;
+      const activeIds = p.programs || [];
+      const activeSet = new Set(activeIds);
+      const activePrograms = D.programs.filter((prog) => activeSet.has(prog.id));
+      const atSlotLimit = activePrograms.length >= slots;
+      const dpIsComm = k.persona.dp === D.matrix.comm.d && k.persona.firewall === D.matrix.comm.f;
+      const dpIsJack = k.persona.dp === D.matrix.jack.d && k.persona.firewall === D.matrix.jack.f;
+      const dpSourceLabel = dpIsComm ? "Erika Elite 2 / 1" : dpIsJack ? "Cyberjack 5 8 / 7" : "personalizado";
+
+      const programCard = (prog) => {
+        const on = activeSet.has(prog.id);
+        const blocked = !on && atSlotLimit;
+        return '<label class="prog-card' + (on ? " active" : "") + (blocked ? " disabled" : "") + '">' +
+          '<div class="prog-top"><h4>' + U.esc(prog.name) + "</h4>" +
+            '<span class="badge ' + (prog.type === "Básico" ? "minor" : "major") + '">' + U.esc(prog.type) + "</span></div>" +
+          '<p>' + U.esc(prog.desc) + "</p>" +
+          '<div class="prog-foot"><span class="page-tag">' + U.esc(prog.page) + "</span>" +
+            '<span class="switch"><input type="checkbox" data-prog="' + U.esc(prog.id) + '"' +
+              (on ? " checked" : "") + (blocked ? " disabled" : "") +
+              ' aria-label="Ativar ' + U.esc(prog.name) + '"><span class="slider"></span></span></div>' +
+        "</label>";
+      };
+      const basicPrograms = D.programs.filter((prog) => prog.type === "Básico").map(programCard).join("");
+      const hackingPrograms = D.programs.filter((prog) => prog.type === "Hacking").map(programCard).join("");
+      const activeProgramsHtml = activePrograms.length ?
+        '<ul class="list-clean">' + activePrograms.map((prog) =>
+          '<li class="list-item prog-active-row"><div class="li-main"><strong>' + U.esc(prog.name) + "</strong>" +
+            '<span class="li-sub">' + U.esc(prog.desc) + "</span></div>" +
+            '<button class="btn xs danger" data-prog-remove="' + U.esc(prog.id) + '">Remover</button></li>'
+        ).join("") + "</ul>" :
+        '<p class="tiny dim mb-0">Nenhum programa carregado. Abra o catálogo e ative os programas que a mesa autorizar.</p>';
+
       const modes = ["ar", "vr", "hotsim"].map((key) => {
         const m = SR.Calc.MODES[key];
         return '<button class="chip' + (mode === key ? " active" : "") + '" data-mode="' + key + '">' +
@@ -78,6 +110,17 @@
             '<div class="row wrap gap-4">' + modes + "</div>" +
             '<span class="badge ' + (p.matrix >= 6 ? "illegal" : "neon") + '">dano Matrix ' + p.matrix + " / " + D.matrix.persona.cm + "</span>" +
           "</div>" +
+          '<div class="dp-source mt-16">' +
+            '<div class="row between wrap gap-8">' +
+              '<span class="panel-kicker">Fonte de Data Processing / Firewall</span>' +
+              '<span class="badge ' + (dpIsJack ? "neon" : dpIsComm ? "gold" : "dim") + '">' + U.esc(dpSourceLabel) + "</span>" +
+            "</div>" +
+            '<div class="row wrap gap-4 mt-8" role="group" aria-label="Fonte de Data Processing e Firewall">' +
+              '<button class="chip' + (dpIsComm ? " active" : "") + '" data-dp-source="comm" aria-pressed="' + dpIsComm + '">Erika Elite · DP ' + D.matrix.comm.d + " / F " + D.matrix.comm.f + "</button>" +
+              '<button class="chip' + (dpIsJack ? " active" : "") + '" data-dp-source="jack" aria-pressed="' + dpIsJack + '">Cyberjack 5 · DP ' + D.matrix.jack.d + " / F " + D.matrix.jack.f + "</button>" +
+            "</div>" +
+            '<p class="tiny dim mt-8 mb-0">A ficha impressa usa a Erika Elite (2/1). O cyberjack 5 dá 8/7; a escolha muda Defense Rating e Defense Pool Matrix. Ajustes manuais aparecem como “personalizado”.</p>' +
+          "</div>" +
           '<div class="grid-2 mt-16">' +
             '<div><div class="panel-kicker">Iniciativa · ' + U.esc(k.mode.label) + '</div>' +
               '<div class="initiative-big"><span class="val">' + modeInit.base + '</span><span class="dice">+ ' + modeInit.dice + 'D6</span></div>' +
@@ -94,6 +137,23 @@
             C.metric("Penalidade por dano", k.matrixPenalty ? "−" + k.matrixPenalty + " dados" : "nenhuma", k.matrixPenalty ? "danger" : "ok") +
             C.metric("Ruído atual", p.noise ? "−" + p.noise : "0") +
           "</div>" +
+        "</section>" +
+
+        '<section class="panel accent-gold mb-16" id="programsPanel">' +
+          '<div class="panel-head"><div><div class="panel-kicker">' + U.esc(D.matrix.deck.name) + " · " + slots + ' slots</div>' +
+          '<h2 class="panel-title"><span class="dot gold"></span>Programas em uso</h2></div>' +
+          '<span class="badge ' + (atSlotLimit ? "illegal" : "gold") + '">' + activePrograms.length + " / " + slots + "</span></div>" +
+          activeProgramsHtml +
+          '<details class="acc mt-16" id="programCatalog"' + (Store.state.ui.programCatalogOpen ? " open" : "") + ">" +
+            '<summary>Catálogo de programas · livro p. 184–185</summary>' +
+            '<div class="acc-body">' +
+              '<div class="panel-kicker">Básicos</div>' +
+              '<div class="prog-grid mt-8">' + basicPrograms + "</div>" +
+              '<div class="panel-kicker mt-16">Hacking</div>' +
+              '<div class="prog-grid mt-8">' + hackingPrograms + "</div>" +
+              '<p class="tiny dim mt-8 mb-0">Ativar um programa ocupa 1 dos ' + slots + ' slots do deck. Os efeitos são só referência; ajuste a persona manualmente se a mesa aplicar bônus como Armor ou Toolbox.</p>' +
+            "</div>" +
+          "</details>" +
         "</section>" +
 
         '<div class="grid-2 mb-16">' +
@@ -119,13 +179,13 @@
 
           '<section class="panel accent-gold">' +
             '<div class="panel-head"><div><div class="panel-kicker">Observações da ficha</div>' +
-            '<h2 class="panel-title"><span class="dot gold"></span>Persona &amp; programas</h2></div></div>' +
+            '<h2 class="panel-title"><span class="dot gold"></span>Persona &amp; notas</h2></div></div>' +
             '<p class="small muted">' + U.esc(D.matrix.note) + "</p>" +
             '<div class="greca mt-16"></div>' +
             '<p class="small muted mt-8">' + U.esc(D.matrix.programsNote) + "</p>" +
             '<div class="metric-list mt-8">' +
-              C.metric("Slots do deck", D.matrix.deck.slots + " (livres)") +
-              C.metric("Programas na ficha", "nenhum") +
+              C.metric("Slots do deck", slots + " no total") +
+              C.metric("Programas em uso", activePrograms.length + " / " + slots, activePrograms.length ? "gold" : "") +
               C.metric("OS máximo", "40", "gold") +
             "</div>" +
             '<div class="btn-row mt-16"><button class="btn sm" data-init="quick">Iniciativa 6 + 5D6</button>' +
@@ -236,6 +296,57 @@
           SR.App.refresh();
         });
       });
+
+      /* ---- fonte de DP/F ---- */
+      container.querySelectorAll("[data-dp-source]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const src = btn.dataset.dpSource === "jack" ? D.matrix.jack : D.matrix.comm;
+          p.persona.dp = src.d;
+          p.persona.firewall = src.f;
+          Store.save();
+          SR.App.refresh();
+          SR.UI.toast("Persona", "DP/F agora vêm de " + src.name + " (" + src.d + "/" + src.f + ").",
+            btn.dataset.dpSource === "jack" ? "neon" : "gold");
+        });
+      });
+
+      /* ---- programas em uso ---- */
+      container.querySelectorAll("[data-prog]").forEach((input) => {
+        input.addEventListener("change", () => {
+          const id = input.dataset.prog;
+          const list = (Store.state.play.programs || []).slice();
+          if (input.checked) {
+            if (list.length >= slots && list.indexOf(id) < 0) {
+              input.checked = false;
+              SR.UI.toast("Slots cheios", "O deck já tem " + slots + " programas ativos.", "danger");
+              return;
+            }
+            if (list.indexOf(id) < 0) list.push(id);
+          } else {
+            const idx = list.indexOf(id);
+            if (idx >= 0) list.splice(idx, 1);
+          }
+          Store.state.play.programs = list;
+          Store.save();
+          SR.App.refresh();
+        });
+      });
+
+      container.querySelectorAll("[data-prog-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          Store.state.play.programs = (Store.state.play.programs || []).filter((id) => id !== btn.dataset.progRemove);
+          Store.save();
+          SR.App.refresh();
+        });
+      });
+
+      const catalog = container.querySelector("#programCatalog");
+      if (catalog) {
+        catalog.addEventListener("toggle", () => {
+          Store.state.ui.programCatalogOpen = catalog.open;
+          Store.save();
+        });
+      }
 
       container.querySelectorAll("[data-init]").forEach((btn) => {
         btn.addEventListener("click", () => {

@@ -23,6 +23,7 @@
       ammo: 30,
       spareMags: 3,
       persona: { attack: 8, sleaze: 7, dp: 2, firewall: 1 },
+      programs: [],
       lastInit: null,
       notes: ""
     },
@@ -30,7 +31,8 @@
       tab: "painel",
       reducedNeon: false,
       actionFilter: "all",
-      actionQuery: ""
+      actionQuery: "",
+      programCatalogOpen: false
     }
   };
 
@@ -52,7 +54,13 @@
       p.persona[k] = U.clamp(p.persona[k], 0, 20);
     });
     if (!Array.isArray(p.osLog)) p.osLog = [];
+    const validPrograms = (D.programs || []).map((prog) => prog.id);
+    if (!Array.isArray(p.programs)) p.programs = [];
+    p.programs = p.programs
+      .filter((id, i, arr) => validPrograms.includes(id) && arr.indexOf(id) === i)
+      .slice(0, D.matrix.deck.slots);
     if (!state.ui) state.ui = clone(DEFAULT.ui);
+    state.ui.programCatalogOpen = !!state.ui.programCatalogOpen;
     return state;
   }
 

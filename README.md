@@ -14,7 +14,7 @@ Ferramenta de mesa (mobile-first) para jogar com **Calavera**, uma decker de rua
 | --- | --- |
 | **Painel** | Identidade, monitores de condição, Edge, Overwatch Score, iniciativa, defesa, rolagens rápidas e notas da sessão. |
 | **Ficha** | Atributos, valores derivados, perícias, qualidades, implantes, conhecimento, contatos, estilo de vida e SIN. |
-| **Matrix** | Persona (Attack/Sleaze/DP/Firewall), modos AR/VR, iniciativa, ações de Matrix com filtro e rolagem, OS e log. |
+| **Matrix** | Persona (Attack/Sleaze/DP/Firewall com seletor Erika Elite ↔ Cyberjack 5), modos AR/VR, iniciativa, programas em uso por slots, ações de Matrix com filtro e rolagem, OS e log. |
 | **Equipamento** | Armas e modos de tiro, munição, armadura, gear e veículo. |
 | **Regras** | Tabelas rápidas de combate, ações, dano, Matrix e resumos com páginas do livro básico. |
 
@@ -33,7 +33,7 @@ assets/
   js/roll.js            modais, toasts, rolagem e iniciativa
   js/painel.js          componentes compartilhados + Painel
   js/ficha.js           ficha fixa
-  js/matrix.js          persona, modos, ações e Overwatch
+  js/matrix.js          persona, fontes DP/F, programas, modos, ações e Overwatch
   js/equipamento.js     armas, munição, armadura, gear e veículo
   js/regras.js          referência rápida
   js/app.js             roteamento, header, configurações e PWA
@@ -52,13 +52,13 @@ Depois abra <http://localhost:8080>.
 
 ## Dados e backup
 
-O estado de jogo (Edge, OS, dano, munição, modo, ruído, persona e notas) fica no `localStorage` do navegador. Nas configurações (ícone de engrenagem no header) é possível exportar/importar um JSON, zerar dano, iniciar nova cena ou resetar tudo.
+O estado de jogo (Edge, OS, dano, munição, modo, ruído, persona, programas em uso e notas) fica no `localStorage` do navegador. Nas configurações (ícone de engrenagem no header) é possível exportar/importar um JSON, zerar dano, iniciar nova cena ou resetar tudo.
 
 ## Decisões da ficha
 
 - Valores impressos na ficha são autoritativos: **Physical CM 10**, **Stun CM 11**, **Matrix CM 9**.
-- A persona usa **Attack 8 / Sleaze 7** (Shiawase Cyber-6) e **Data Processing 2 / Firewall 1** (Erika Elite). O cyberjack 5 fornece D/F 8/7; o app permite ajustar a persona se a mesa preferir.
-- A ficha não lista programas. O deck tem 10 slots; anote programas usados nas notas da sessão.
+- A persona usa **Attack 8 / Sleaze 7** (Shiawase Cyber-6) e **Data Processing 2 / Firewall 1** (Erika Elite) por padrão, como na ficha impressa. Um seletor na aba Matrix alterna DP/F para o **Cyberjack 5 (8/7)**; ajustes manuais ficam marcados como “personalizado”.
+- A ficha não lista programas. O Shiawase Cyber-6 tem 10 slots; a aba Matrix traz um catálogo com os programas do livro (p. 184–185) para marcar os que estão em uso. Ativar/remover é só rastreamento — os efeitos não alteram a persona automaticamente.
 - **IC Slicer (spec)** é uma ação anotada na ficha, fora da lista do livro básico; o app a marca como ação da ficha.
 - Iniciativa usa base + soma dos dados (não hits). Rolagens normais contam hits e detectam glitches.
 

@@ -191,6 +191,8 @@
                 metric("Ações menores", "3 físicas · 6 Matrix") +
                 metric("Movimento", D.combat.movement.ground + " (solo)") +
               "</div>" +
+              '<div class="btn-row mt-8"><button class="btn sm" data-goto-programs>Programas em uso · ' +
+                (p.programs || []).length + " / " + D.matrix.deck.slots + "</button></div>" +
               (p.lastInit ? '<p class="tiny dim mt-8 mb-0">Última iniciativa: <span class="mono gold">' + p.lastInit + "</span></p>" : "") +
             "</section>" +
 
@@ -276,6 +278,17 @@
           });
         });
       });
+
+      const programsBtn = container.querySelector("[data-goto-programs]");
+      if (programsBtn) {
+        programsBtn.addEventListener("click", () => {
+          SR.App.go("matrix");
+          setTimeout(() => {
+            const panel = document.getElementById("programsPanel");
+            if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 180);
+        });
+      }
 
       const notes = container.querySelector("#sessionNotes");
       if (notes) {

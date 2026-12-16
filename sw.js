@@ -1,5 +1,5 @@
 /* Calavera Deck — service worker (offline shell) */
-const CACHE = "calavera-deck-v20";
+const CACHE = "calavera-deck-v21";
 const ASSETS = [
   "./",
   "index.html",

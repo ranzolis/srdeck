@@ -386,6 +386,16 @@ button.edge-pip { width: 28px; height: 28px; padding: 0; cursor: pointer; }
 .switch input:checked + .slider { background: rgba(25, 227, 209, 0.25); border-color: var(--neon); }
 .switch input:checked + .slider::before { transform: translateX(18px); background: var(--neon); box-shadow: 0 0 10px rgba(25, 227, 209, 0.6); }
 
+/* ---------- Programas / fonte DP-F ---------- */
+#programsPanel { scroll-margin-top: calc(var(--header-h, 71px) + 52px); }
+.dp-source { border-top: 1px dashed rgba(58, 36, 82, 0.45); padding-top: 10px; }
+.prog-card { cursor: pointer; }
+.prog-card.disabled { opacity: 0.42; cursor: not-allowed; }
+.prog-card.disabled:hover { border-color: var(--line-soft); }
+.prog-card .page-tag, .prog-card .switch { flex: 0 0 auto; }
+.prog-active-row { align-items: center; }
+.prog-active-row .li-sub { margin-top: 2px; }
+
 /* ---------- Ações de Matrix ---------- */
 .action-tools { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
 .search-wrap { position: relative; flex: 1; min-width: 220px; }
@@ -944,6 +954,13 @@ details.acc .acc-body { padding: 0 12px 12px; color: var(--muted); font-size: 0.
   .action-grid { grid-template-columns: 1fr; }
   .search-wrap { min-width: 0; }
   .chip { padding: 6px 10px; font-size: 0.72rem; }
+
+  /* programas: catálogo em uma coluna e seletor DP/F confortável */
+  .prog-grid { grid-template-columns: 1fr; }
+  .prog-card { padding: 11px; }
+  .prog-card h4 { font-size: 0.86rem; }
+  .prog-card p { font-size: 0.76rem; }
+  .dp-source .chip { flex: 1 1 140px; justify-content: center; }
 
   /* tabelas de regras cabem na tela */
   table.data { min-width: 0; font-size: 0.76rem; }

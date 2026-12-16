@@ -268,9 +268,31 @@
         hotInit: "6 + 3D6",
         quickInit: "6 + 5D6"
       },
-      note: "A ficha monta a persona com Attack/Sleaze do Shiawase Cyber-6 e Data Processing/Firewall da Erika Elite (8/7/2/1). O cyberjack 5 aparece separado com D/F 8/7. O app segue os valores impressos na ficha; se a sua mesa usar o cyberjack para D/F, troque para 8/7 no ajuste de persona.",
-      programsNote: "A ficha não lista programas. O Shiawase Cyber-6 tem 10 slots; se você usar programas na mesa, anote os nomes no campo de notas do painel."
+      note: "A ficha monta a persona com Attack/Sleaze do Shiawase Cyber-6 e Data Processing/Firewall da Erika Elite (8/7/2/1). O cyberjack 5 fornece D/F 8/7. Use o seletor DP/F para alternar entre os dois; o padrão continua sendo o valor impresso na ficha.",
+      programsNote: "A ficha não lista programas. O Shiawase Cyber-6 tem 10 slots; carregue na aba Matrix os programas que a mesa autorizar."
     },
+
+    programs: [
+      { id: "baby-monitor", name: "Baby Monitor", type: "Básico", page: "p. 184", desc: "Mostra seu Overwatch Score atual sem gastar ação." },
+      { id: "browse", name: "Browse", type: "Básico", page: "p. 184", desc: "Em Matrix Search, dá 1 Edge que deve ser gasto na hora ou desaparece." },
+      { id: "configurator", name: "Configurator", type: "Básico", page: "p. 184", desc: "Guarda uma configuração alternativa do deck e troca para ela sem mudar dois atributos." },
+      { id: "edit", name: "Edit", type: "Básico", page: "p. 184", desc: "Em Edit File, dá 1 Edge que deve ser gasto na hora ou desaparece." },
+      { id: "encryption", name: "Encryption", type: "Básico", page: "p. 184", desc: "Dá +2 dados em Encrypt File." },
+      { id: "signal-scrubber", name: "Signal Scrubber", type: "Básico", page: "p. 184", desc: "Reduz o ruído em 2." },
+      { id: "toolbox", name: "Toolbox", type: "Básico", page: "p. 184", desc: "Dá +1 de Data Processing." },
+      { id: "armor", name: "Armor", type: "Hacking", page: "p. 184–185", desc: "Dá +2 de Defense Rating." },
+      { id: "biofeedback", name: "Biofeedback", type: "Hacking", page: "p. 184–185", desc: "Ataques de Matrix causam Stun em cold-sim ou dano físico em hot-sim. Ligado a Attack." },
+      { id: "biofeedback-filter", name: "Biofeedback Filter", type: "Hacking", page: "p. 184–185", desc: "Permite rolar Device Rating ou Body para absorver dano de Matrix." },
+      { id: "blackout", name: "Blackout", type: "Hacking", page: "p. 184–185", desc: "Como Biofeedback, mas só causa dano de Stun. Ligado a Attack." },
+      { id: "decryption", name: "Decryption", type: "Hacking", page: "p. 184–185", desc: "Dá +2 dados em Crack File." },
+      { id: "defuse", name: "Defuse", type: "Hacking", page: "p. 184–185", desc: "Permite rolar Device Rating ou Body para absorver dano de Data Bomb." },
+      { id: "exploit", name: "Exploit", type: "Hacking", page: "p. 184–185", desc: "Reduz em 2 o Defense Rating do alvo de hacking." },
+      { id: "fork", name: "Fork", type: "Hacking", page: "p. 184–185", desc: "Atinge dois alvos com uma única ação de Matrix sem dividir o pool." },
+      { id: "lockdown", name: "Lockdown", type: "Hacking", page: "p. 184–185", desc: "Causa link-lock sempre que você causa dano de Matrix." },
+      { id: "overclock", name: "Overclock", type: "Hacking", page: "p. 184–185", desc: "Dá +2 dados a uma ação de Matrix." },
+      { id: "stealth", name: "Stealth", type: "Hacking", page: "p. 184–185", desc: "Em Hide, dá 1 Edge que deve ser gasto na ação ou desaparece. Ligado a Sleaze." },
+      { id: "trace", name: "Trace", type: "Hacking", page: "p. 184–185", desc: "Em Trace Icon, dá 1 Edge que deve ser gasto na ação ou desaparece. Ligado a Sleaze." }
+    ],
 
     matrixActions: [
       {
