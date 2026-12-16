@@ -1,11 +1,22 @@
 # Calavera Deck — Shadowrun 6º Mundo
 
-Cyberdeck de mesa (mobile-first) para a decker **Calavera**, do Shadowrun Sixth World. Feito para usar durante a sessão: Overwatch Score, Edge, monitores de condição, iniciativa, configuração ASDF do deck, programas, ações de Matrix com rolagem de dados e uma ficha completa com assistente de criação.
+Ferramenta de mesa (mobile-first) para jogar com **Calavera**, uma decker de rua do Shadowrun Sixth World. O app é fixo no personagem: não há criação de personagem, loja ou decks alternativos. Tudo parte da ficha `Calavera.pdf`.
 
 - **Site estático** — HTML, CSS e JavaScript puros, sem build e sem dependências externas.
-- **Offline / PWA** — após a primeira visita via HTTP(S), funciona como app instalável.
-- **pt-BR** — interface em português; nomes de regras/programas mantidos no original com referência de página.
+- **Offline / PWA** — depois da primeira visita por HTTP(S), o service worker guarda o app para uso sem rede.
+- **pt-BR** — interface em português; nomes de regras, ações e equipamentos ficam em inglês para facilitar a consulta.
 - **Arte em CSS/SVG** — nenhuma imagem externa.
+- **Páginas do livro** — cada atributo, perícia, qualidade, implante, item e regra traz a referência de página.
+
+## Abas
+
+| Aba | Conteúdo |
+| --- | --- |
+| **Painel** | Identidade, monitores de condição, Edge, Overwatch Score, iniciativa, defesa, rolagens rápidas e notas da sessão. |
+| **Ficha** | Atributos, valores derivados, perícias, qualidades, implantes, conhecimento, contatos, estilo de vida e SIN. |
+| **Matrix** | Persona (Attack/Sleaze/DP/Firewall), modos AR/VR, iniciativa, ações de Matrix com filtro e rolagem, OS e log. |
+| **Equipamento** | Armas e modos de tiro, munição, armadura, gear e veículo. |
+| **Regras** | Tabelas rápidas de combate, ações, dano, Matrix e resumos com páginas do livro básico. |
 
 ## Estrutura
 
@@ -14,17 +25,18 @@ index.html
 manifest.webmanifest
 sw.js
 assets/
-  css/base.css        tema, tipografia, utilitários
-  css/app.css         componentes e responsivo
-  js/data.js          decks, jacks, commlinks, programas, ações, qualidades, gear, IC, ruído
-  js/util.js          helpers, dados, persistência auxiliar
-  js/state.js         estado padrão, localStorage, cálculos derivados, validação
-  js/roll.js          modais, toasts e rolagem
-  js/dashboard.js     painel de jogo
-  js/deck.js          deck/ASDF/programas
-  js/ficha.js         ficha + assistente de criação
-  js/acoes.js         ações de Matrix + referência
-  js/app.js           roteamento, header, configurações, PWA
+  css/base.css          tema, tipografia, utilitários
+  css/app.css           componentes e responsivo
+  js/data.js            dados fixos de Calavera, ações, regras e descrições
+  js/util.js            helpers, dados, persistência auxiliar
+  js/state.js           estado de jogo, localStorage, cálculos derivados
+  js/roll.js            modais, toasts, rolagem e iniciativa
+  js/painel.js          componentes compartilhados + Painel
+  js/ficha.js           ficha fixa
+  js/matrix.js          persona, modos, ações e Overwatch
+  js/equipamento.js     armas, munição, armadura, gear e veículo
+  js/regras.js          referência rápida
+  js/app.js             roteamento, header, configurações e PWA
   icons/icon.svg
 ```
 
@@ -33,50 +45,23 @@ assets/
 O app abre direto pelo `file://`, mas o service worker e a instalação só funcionam por HTTP(S). Para testar completo:
 
 ```bash
-# Python 3
 python -m http.server 8080
 ```
 
 Depois abra <http://localhost:8080>.
 
-## Publicar no GitHub Pages
+## Dados e backup
 
-1. Crie um repositório no GitHub (pode ser público ou privado com Pages habilitado).
-2. Na pasta do projeto:
+O estado de jogo (Edge, OS, dano, munição, modo, ruído, persona e notas) fica no `localStorage` do navegador. Nas configurações (ícone de engrenagem no header) é possível exportar/importar um JSON, zerar dano, iniciar nova cena ou resetar tudo.
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Calavera Deck v1"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/SEU-REPO.git
-   git push -u origin main
-   ```
+## Decisões da ficha
 
-3. No GitHub: **Settings → Pages → Build and deployment**.
-   - Source: **Deploy from a branch**
-   - Branch: **main** / pasta **/(root)**
-4. Aguarde o deploy e abra `https://SEU-USUARIO.github.io/SEU-REPO/`.
-
-Todos os caminhos são relativos, então funciona em subpasta de projeto sem ajustes. Se publicar como site de usuário (`usuario.github.io`), também funciona.
-
-### Atualizações e cache
-
-O service worker usa a versão `calavera-deck-v1`. Ao alterar arquivos, incremente a constante `CACHE` em `sw.js` (por exemplo `v2`) para forçar a atualização do cache offline.
-
-## Uso rápido
-
-- **Painel**: registre OS, gaste/ganhe Edge, marque dano, role iniciativa, alterne AR/cold-sim/hot-sim e use ações rápidas.
-- **Deck**: escolha deck/cyberjack/commlink, veja Attack/Sleaze/DP/Firewall, troque atributos ASDF clicando em dois deles, controle o dano de Matrix e edite a PAN.
-- **Programas**: ative/desative programas respeitando os slots do deck.
-- **Ações**: filtre por legal/ilegal, menor/maior, Attack/Sleaze e role o pool direto.
-- **Ficha**: veja o resumo ou abra o assistente de 9 passos (prioridades, atributos, perícias, qualidades, karma, equipamento, contatos).
-- **Config**: exporte/importe JSON, resete para o build de exemplo, reduza o neon e instale o PWA.
-
-## Build de exemplo
-
-A ficha padrão é uma humana decker com prioridades **B recursos / A perícias / C atributos / D metatipo / E magia**, cyberdeck Renraku Kitsune, cyberjack Rating 4, commlink Transys Avalon e o conjunto de programas `Baby Monitor`, `Toolbox`, `Armor`, `Exploit` e `Stealth`. Pode ser editada ou resetada em **Config**.
+- Valores impressos na ficha são autoritativos: **Physical CM 10**, **Stun CM 11**, **Matrix CM 9**.
+- A persona usa **Attack 8 / Sleaze 7** (Shiawase Cyber-6) e **Data Processing 2 / Firewall 1** (Erika Elite). O cyberjack 5 fornece D/F 8/7; o app permite ajustar a persona se a mesa preferir.
+- A ficha não lista programas. O deck tem 10 slots; anote programas usados nas notas da sessão.
+- **IC Slicer (spec)** é uma ação anotada na ficha, fora da lista do livro básico; o app a marca como ação da ficha.
+- Iniciativa usa base + soma dos dados (não hits). Rolagens normais contam hits e detectam glitches.
 
 ## Aviso
 
-Ferramenta de mesa não oficial. Shadowrun e elementos relacionados pertencem à Catalyst Game Labs / Topps. Este projeto não é afiliado nem endossado. Os textos são resumos próprios; consulte sempre o livro básico nas páginas indicadas.
+Ferramenta de mesa não oficial. Shadowrun e elementos relacionados pertencem à Catalyst Game Labs / Topps. Este projeto não é afiliado nem endossado. Os textos são resumos próprios em pt-BR; use as páginas indicadas para conferir as regras no livro básico.
